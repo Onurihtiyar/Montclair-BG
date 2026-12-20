@@ -1,0 +1,1126 @@
+{
+  "season": 2026,
+  "events": [
+    {
+      "date": "2026-01-24",
+      "players": 14,
+      "champions": [
+        "onur-ihtiyar",
+        "jesse-chrismer",
+        "selwyn-scarborough"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "onur-ihtiyar",
+          "w": 4,
+          "l": 1,
+          "prize": 180,
+          "bp": 7
+        },
+        {
+          "player": "jesse-chrismer",
+          "w": 4,
+          "l": 1,
+          "prize": 180,
+          "bp": 7
+        },
+        {
+          "player": "selwyn-scarborough",
+          "w": 4,
+          "l": 1,
+          "prize": 180,
+          "bp": 7
+        },
+        {
+          "player": "kadir-ozagar",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "makoto-nozaki",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "andrew-taylor",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "peter-jarvis",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "harry-miller",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "tony-materek",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "louis-carlascio",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "bzo-marshall",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-02-21",
+      "players": 12,
+      "champions": [
+        "felix-goykhman",
+        "stephen-jacobson",
+        "jeff-schwarz"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "felix-goykhman",
+          "w": 4,
+          "l": 1,
+          "prize": 160,
+          "bp": 7
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 4,
+          "l": 1,
+          "prize": 160,
+          "bp": 7
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 4,
+          "l": 1,
+          "prize": 130,
+          "bp": 7
+        },
+        {
+          "player": "harry-miller",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "omral-yucel",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "andrew-taylor",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "bzo-marshall",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "selwyn-scarborough",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "tony-materek",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "peter-jarvis",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-03-21",
+      "players": 10,
+      "champions": [
+        "andrew-taylor"
+      ],
+      "runnersUp": [
+        "felix-goykhman"
+      ],
+      "results": [
+        {
+          "player": "andrew-taylor",
+          "w": 5,
+          "l": 0,
+          "prize": 270,
+          "bp": 10
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 4,
+          "l": 2,
+          "prize": 80,
+          "bp": 7
+        },
+        {
+          "player": "tony-materek",
+          "w": 3,
+          "l": 2,
+          "prize": 40,
+          "bp": 4
+        },
+        {
+          "player": "omral-yucel",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "suleyman-sonmez",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "cafe-montclair",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "harry-miller",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-04-12",
+      "players": 13,
+      "champions": [
+        "stephen-jacobson",
+        "joseph-nag",
+        "suleyman-sonmez"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "stephen-jacobson",
+          "w": 4,
+          "l": 1,
+          "prize": 195,
+          "bp": 7
+        },
+        {
+          "player": "joseph-nag",
+          "w": 4,
+          "l": 1,
+          "prize": 135,
+          "bp": 7
+        },
+        {
+          "player": "suleyman-sonmez",
+          "w": 4,
+          "l": 1,
+          "prize": 135,
+          "bp": 7
+        },
+        {
+          "player": "rafael-nag",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "kadir-ozagar",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "harry-miller",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "selwyn-scarborough",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "tony-brooks",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "tony-materek",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "bzo-marshall",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-05-02",
+      "players": 13,
+      "champions": [
+        "andrew-taylor"
+      ],
+      "runnersUp": [
+        "harry-miller"
+      ],
+      "results": [
+        {
+          "player": "andrew-taylor",
+          "w": 5,
+          "l": 0,
+          "prize": 310,
+          "bp": 10
+        },
+        {
+          "player": "harry-miller",
+          "w": 4,
+          "l": 2,
+          "prize": 150,
+          "bp": 7
+        },
+        {
+          "player": "suleyman-sonmez",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "tony-brooks",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "gil-levit",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "rafael-nag",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "joseph-nag",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "makoto-nozaki",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "kadir-ozagar",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-05-30",
+      "players": 15,
+      "champions": [
+        "selwyn-scarborough",
+        "makoto-nozaki",
+        "felix-goykhman"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "selwyn-scarborough",
+          "w": 4,
+          "l": 1,
+          "prize": 195,
+          "bp": 7
+        },
+        {
+          "player": "makoto-nozaki",
+          "w": 4,
+          "l": 1,
+          "prize": 160,
+          "bp": 7
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 4,
+          "l": 1,
+          "prize": 195,
+          "bp": 7
+        },
+        {
+          "player": "omral-yucel",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "andrew-taylor",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "tony-materek",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "joseph-nag",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "harry-miller",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "kadir-ozagar",
+          "w": 1,
+          "l": 2,
+          "prize": 70,
+          "bp": 2
+        },
+        {
+          "player": "rafael-nag",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "tony-brooks",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "peter-jarvis",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-08-15",
+      "players": 13,
+      "champions": [
+        "onur-ihtiyar",
+        "felix-goykhman"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "onur-ihtiyar",
+          "w": 6,
+          "l": 1,
+          "prize": 160,
+          "bp": 10
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 5,
+          "l": 1,
+          "prize": 235,
+          "bp": 9
+        },
+        {
+          "player": "jesse-chrismer",
+          "w": 3,
+          "l": 2,
+          "prize": 75,
+          "bp": 4
+        },
+        {
+          "player": "boris-dekhtyar",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "joseph-nag",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "gil-levit",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "nick-vlamis",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "andrew-taylor",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "harry-miller",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "rafael-nag",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "tony-materek",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-09-12",
+      "players": 9,
+      "champions": [
+        "jeff-schwarz",
+        "alex-adams",
+        "onur-ihtiyar"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "jeff-schwarz",
+          "w": 3,
+          "l": 1,
+          "prize": 125,
+          "bp": 6
+        },
+        {
+          "player": "alex-adams",
+          "w": 3,
+          "l": 1,
+          "prize": 125,
+          "bp": 6
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 3,
+          "l": 1,
+          "prize": 90,
+          "bp": 6
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "harry-miller",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "giovanni-vannucci",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "samet-birlik",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "players": 11,
+      "champions": [
+        "jeff-schwarz"
+      ],
+      "runnersUp": [
+        "josh-schoen"
+      ],
+      "results": [
+        {
+          "player": "jeff-schwarz",
+          "w": 5,
+          "l": 0,
+          "prize": 220,
+          "bp": 10
+        },
+        {
+          "player": "josh-schoen",
+          "w": 4,
+          "l": 2,
+          "prize": 180,
+          "bp": 7
+        },
+        {
+          "player": "alex-adams",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "tony-materek",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "rafael-nag",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "joseph-nag",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "giovanni-vannucci",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "harry-miller",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-10-25",
+      "players": 18,
+      "champions": [
+        "harry-miller",
+        "phil-lerman",
+        "onur-ihtiyar",
+        "alexa-politano"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "harry-miller",
+          "w": 4,
+          "l": 1,
+          "prize": 175,
+          "bp": 6.5
+        },
+        {
+          "player": "phil-lerman",
+          "w": 4,
+          "l": 1,
+          "prize": 175,
+          "bp": 6.5
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 4,
+          "l": 1,
+          "prize": 175,
+          "bp": 6.5
+        },
+        {
+          "player": "alexa-politano",
+          "w": 3,
+          "l": 1,
+          "prize": 145,
+          "bp": 5.5
+        },
+        {
+          "player": "federico-sesti",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "omral-yucel",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "tony-materek",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "geoff-stern",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "giovanni-vannucci",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "selwyn-scarborough",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "abraham-ahdout",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "makoto-nozaki",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "andrew-taylor",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "marcus-montenegro",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "gil-levit",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "players": 13,
+      "champions": [
+        "stephen-jacobson",
+        "gary-zelmanovics"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "stephen-jacobson",
+          "w": 4,
+          "l": 1,
+          "prize": 275,
+          "bp": 8
+        },
+        {
+          "player": "gary-zelmanovics",
+          "w": 4,
+          "l": 1,
+          "prize": 195,
+          "bp": 8
+        },
+        {
+          "player": "phil-lerman",
+          "w": 4,
+          "l": 2,
+          "bp": 5
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "giovanni-vannucci",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "josh-schoen",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "tony-materek",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "federico-sesti",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "suleyman-sonmez",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "andrew-taylor",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "jeremy-comer",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "players": 16,
+      "champions": [
+        "onur-ihtiyar",
+        "stephen-jacobson",
+        "gary-zelmanovics"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "onur-ihtiyar",
+          "w": 5,
+          "l": 1,
+          "prize": 545,
+          "bp": 8
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 4,
+          "l": 1,
+          "prize": 410,
+          "bp": 7
+        },
+        {
+          "player": "gary-zelmanovics",
+          "w": 4,
+          "l": 1,
+          "prize": 170,
+          "bp": 7
+        },
+        {
+          "player": "rafael-nag",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "joseph-nag",
+          "w": 3,
+          "l": 2,
+          "bp": 4
+        },
+        {
+          "player": "phil-lerman",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "geoff-stern",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 2,
+          "l": 2,
+          "prize": 135,
+          "bp": 3
+        },
+        {
+          "player": "selwyn-scarborough",
+          "w": 2,
+          "l": 2,
+          "bp": 3
+        },
+        {
+          "player": "federico-sesti",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "daniel-adler",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "suleyman-sonmez",
+          "w": 1,
+          "l": 2,
+          "bp": 2
+        },
+        {
+          "player": "harry-miller",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "omral-yucel",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "season": 2025,
+  "events": [
+    {
+      "date": "2025-10-25",
+      "players": 14,
+      "champions": [
+        "jesse-chrismer"
+      ],
+      "runnersUp": [
+        "louis-carlascio",
+        "andrew-liebenthal"
+      ],
+      "results": [
+        {
+          "player": "jesse-chrismer",
+          "w": 6,
+          "l": 0,
+          "prize": 395,
+          "bp": 5
+        },
+        {
+          "player": "louis-carlascio",
+          "w": 4,
+          "l": 2,
+          "prize": 180,
+          "bp": 3
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 4,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "konstantin-keresteliev",
+          "w": 3,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "omral-yucel",
+          "w": 2,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 2,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "makoto-nozaki",
+          "w": 2,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "peter-yahr",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "harry-miller",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "niko-keresteliev",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "onur-ihtiyar",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "peter-jarvis",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "kadir-ozagar",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2025-11-16",
+      "players": 14,
+      "champions": [
+        "onur-ihtiyar",
+        "jesse-chrismer",
+        "felix-goykhman"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "onur-ihtiyar",
+          "w": 4,
+          "l": 1,
+          "prize": 190,
+          "bp": 3
+        },
+        {
+          "player": "jesse-chrismer",
+          "w": 4,
+          "l": 1,
+          "prize": 190,
+          "bp": 3
+        },
+        {
+          "player": "felix-goykhman",
+          "w": 4,
+          "l": 1,
+          "prize": 190,
+          "bp": 3
+        },
+        {
+          "player": "monty-haskins",
+          "w": 3,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "kadir-ozagar",
+          "w": 2,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "makoto-nozaki",
+          "w": 2,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "ender-ozturk",
+          "w": 2,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "tony-materek",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "stephen-jacobson",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "louis-carlascio",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "harry-miller",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "konstantin-keresteliev",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    },
+    {
+      "date": "2025-12-21",
+      "players": 10,
+      "champions": [
+        "felix-goykhman",
+        "andrew-taylor"
+      ],
+      "runnersUp": [],
+      "results": [
+        {
+          "player": "felix-goykhman",
+          "w": 4,
+          "l": 1,
+          "prize": 205,
+          "bp": 4
+        },
+        {
+          "player": "andrew-taylor",
+          "w": 4,
+          "l": 1,
+          "prize": 205,
+          "bp": 4
+        },
+        {
+          "player": "jordan-cohn",
+          "w": 3,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "alper-inecik",
+          "w": 2,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "ender-ozturk",
+          "w": 2,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "makoto-nozaki",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "monty-haskins",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "jeff-schwarz",
+          "w": 1,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "andrew-liebenthal",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        },
+        {
+          "player": "tony-materek",
+          "w": 0,
+          "l": 2,
+          "bp": 1
+        }
+      ]
+    }
+  ]
+}
