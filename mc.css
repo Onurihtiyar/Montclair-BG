@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap');
+:root{--brown:#3a1d02;--brown2:#40200a;--cream:#f7f1e4;--gold:#e3b25f;--card:#fffdf8;--ink:#2b1a0c;--line:#e7dcc6;--muted:#977c50;--accent:#8a5a1f;--good:#2f7d4f;--bad:#b23b3b;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Barlow',sans-serif;background:#efe6d4;color:var(--ink);line-height:1.4}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px 60px}
+code{background:#efe3cc;padding:1px 5px;border-radius:4px;font-size:.86em;font-family:ui-monospace,monospace}
+
+/* ===== header ===== */
+header.top{background:radial-gradient(120% 160% at 15% 0%,#6a3510,#40200a 60%,#2b1602);color:var(--cream);padding:26px 24px;border-bottom:5px solid var(--gold);position:relative}
+.hd{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:20px}
+.hd .badge{width:92px;height:92px;border-radius:50%;border:3px solid var(--cream);box-shadow:0 4px 16px rgba(0,0,0,.45);flex:0 0 auto}
+.hd .mid{flex:1;min-width:0}
+.hd h1{font-family:'Oswald';font-weight:700;font-size:30px;line-height:1.02}
+.hd .sub{font-family:'Oswald';font-weight:500;color:var(--gold);letter-spacing:.14em;font-size:14px;margin-top:4px}
+.hd .venue{font-size:14px;color:#e8dcc6;margin-top:6px}
+.cafe{flex:0 0 auto;background:#ffd21a;border-radius:12px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center}
+.cafe img{height:40px;display:block}
+.adminbtn{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:'Barlow'}
+.adminbtn:hover{background:rgba(255,255,255,.26)}
+
+/* ===== top nav ===== */
+.topnav{position:sticky;top:0;z-index:20;background:#efe6d4;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(60,35,10,.05)}
+.topnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav .wrap::-webkit-scrollbar{display:none}
+.topnav .tab{appearance:none;border:0;background:none;cursor:pointer;white-space:nowrap;padding:14px 16px;font-family:'Oswald';font-weight:600;font-size:15px;letter-spacing:.02em;color:#9a7d52;border-bottom:3px solid transparent;transition:.15s}
+.topnav .tab:hover{color:var(--brown)}
+.topnav .tab.active{color:var(--brown);border-bottom-color:var(--gold)}
+.topnav .tab.adm{color:var(--accent)}
+.topnav .tab.big{font-size:18px;font-weight:700}
+
+main{padding:20px 0 40px}
+.view{display:none}.view.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ===== season hero + tiles ===== */
+.seasonhero{margin:6px 0 2px}
+.seasonhero .t{font-family:'Oswald';font-weight:700;font-size:23px;color:var(--brown)}
+.seasonhero .s{font-family:'Oswald';font-weight:500;color:var(--muted);letter-spacing:.1em;font-size:12.5px;text-transform:uppercase;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 18px rgba(60,35,10,.10)}
+.tile .k{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:#9a7d52;font-weight:600}
+.tile .v{font-family:'Oswald';font-weight:700;font-size:22px;color:var(--brown);margin-top:3px;line-height:1.05}
+.tile .m{font-size:12px;color:#8a7a62;margin-top:2px}
+
+/* ===== section + tables ===== */
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:22px;overflow:hidden;box-shadow:0 4px 16px rgba(60,35,10,.07)}
+.sh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:2px solid var(--gold);background:linear-gradient(#fbf6ec,#f6eddc)}
+.sh h2{font-family:'Oswald';font-weight:700;font-size:20px;color:var(--brown)}
+.sh .note{margin-left:auto;font-size:12.5px;color:#977c50}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 12px;text-align:left;font-size:14.5px;border-bottom:1px solid #efe7d6}
+th{font-family:'Oswald';font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9a7d52;background:#fbf7ee}
+td.num,th.num,td.pts,th.pts,td.rk,th.rk{text-align:center}
+td.rk{width:52px;font-weight:700;color:#7a5a2a;font-size:16px}
+td.nm{font-weight:600}
+td.pts{font-family:'Oswald';font-weight:700;color:var(--brown);font-size:16px;width:70px}
+tr.top td{background:#fdf7e8}
+tbody tr:hover td{background:#f4ecda}
+.champ td{background:#fbf1d6 !important}
+.legend{padding:10px 20px 16px;font-size:12.5px;color:#8a7458}
+.w{color:var(--good);font-weight:700}.l{color:var(--bad)}
+
+/* ===== club logos / tags ===== */
+.clogo{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:0 0 auto;background:#fff}
+.clogo-sm{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:0 0 auto;background:#fff}
+.clogo.fb,.clogo-sm.fb{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;border:0}
+.clogo.fb{font-size:11px}.clogo-sm.fb{font-size:8.5px}
+.clogo.lg{width:44px;height:44px;border-radius:50%}
+.clubcell{display:inline-flex;align-items:center;gap:10px}
+.clubtag{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#5a4a33}
+.clubtag.muted{color:#9a8a72;font-weight:500;font-style:italic}
+.plink{cursor:pointer;color:inherit;display:inline-flex;align-items:center;gap:7px}
+.plink .nm{border-bottom:1px dashed rgba(122,90,42,.55)}
+.plink:hover .nm{color:#8a5a1f;border-bottom-color:#8a5a1f}
+.tlink{cursor:pointer;color:var(--accent);font-weight:700;border-bottom:1px dashed rgba(138,90,31,.5)}
+.tlink:hover{color:#6f4718}
+
+/* ===== event tabs (within Tournament Results) ===== */
+.etabs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 4px}
+.etab{font-family:'Oswald';font-weight:600;font-size:13px;padding:7px 13px;border-radius:8px;border:1.5px solid #e2d4b6;background:#fbf6ec;color:#6a4a1c;cursor:pointer;transition:.15s}
+.etab:hover{border-color:var(--gold)}
+.etab.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.evmeta{padding:6px 20px 12px;font-size:13.5px;color:#7a6547}
+.evmeta b{color:var(--brown)}
+
+.empty{padding:46px 20px;text-align:center;color:#8a7458}
+.empty .big{font-family:'Oswald';font-size:20px;font-weight:700;color:var(--brown);margin-bottom:6px}
+.pill{font-family:'Barlow';font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:#f7ecd8;border:1px solid #ecdcbe;padding:2px 8px;border-radius:999px;margin-left:8px}
+footer{text-align:center;color:#8a7458;font-size:12.5px;padding:22px 0 10px;line-height:1.7}
+
+/* ===== player modal ===== */
+.pmodal{position:fixed;inset:0;background:rgba(25,12,2,.58);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:38px 14px;overflow:auto}
+.pmodal.on{display:flex}
+.pmcard{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:580px;width:100%;box-shadow:0 24px 70px rgba(0,0,0,.42);overflow:hidden;animation:pmin .16s ease-out}
+@keyframes pmin{from{transform:translateY(10px);opacity:.5}to{transform:none;opacity:1}}
+.pmhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px;background:radial-gradient(120% 160% at 15% 0%,#6a3510,#40200a 60%,#2b1602);border-bottom:3px solid var(--gold)}
+.pmname{font-family:'Oswald';font-weight:700;font-size:22px;color:var(--cream);line-height:1.05;display:flex;align-items:center;gap:10px}
+.pmsub{font-size:12.5px;color:#e8dcc6;margin-top:7px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.pmsub .clubtag{color:#e8dcc6}
+.pmx{background:transparent;border:none;color:var(--cream);font-size:28px;line-height:1;cursor:pointer;opacity:.8;padding:0 2px}
+.pmx:hover{opacity:1}
+.pmtbl{width:100%;border-collapse:collapse}
+.pmtbl th,.pmtbl td{padding:9px 20px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+.pmtbl th{font-family:'Oswald';font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#977c50;background:#faf5ea}
+.pmtbl tbody tr:last-child td{border-bottom:none}
+.pmtbl tbody tr:hover td{background:#f4ecda}
+.pmtbl td.num,.pmtbl th.num,.pmtbl td.pts,.pmtbl th.pts{text-align:right}
+.pmtbl td.pts{font-weight:700;color:#7a5a2a}
+.pmrow-ch td{background:#fbf1d6}
+
+/* ===== admin (control panel) ===== */
+.admbar{background:#2f1a08;color:#f3e2cc;font-size:.8rem;padding:7px 0}
+.admbar .wrap{display:flex;gap:14px;align-items:center;padding-bottom:7px}
+.admbar a{color:#ffce8a;font-weight:700;text-decoration:none}
+.banner{background:#fff6e8;border:1px solid #f0d9b4;color:#7a561c;border-radius:12px;padding:12px 16px;margin:16px 0 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.banner b{color:#5c3f12}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Barlow'}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#6f4718;color:#fff}
+.btn.sm{padding:5px 10px;font-size:.8rem}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+input.inp,select.inp{font:inherit;font-family:'Barlow';padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%;max-width:260px}
+input.inp:focus,select.inp:focus{outline:2px solid #ecd3a0;border-color:var(--gold)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);background:#fbf7ee}
+.gate{position:fixed;inset:0;background:radial-gradient(120% 160% at 15% 0%,#6a3510,#40200a 60%,#2b1602);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.gate .box{background:#fff;border-radius:16px;padding:26px;max-width:360px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.gate h2{font-family:'Oswald';margin:0 0 4px;font-size:1.3rem;color:var(--brown)}
+.gate p{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+
+@media(max-width:720px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .hd{flex-wrap:wrap}.hd h1{font-size:22px}.hd .badge{width:64px;height:64px}.cafe img{height:30px}
+  th,td{padding:8px 8px;font-size:13px}
+}
