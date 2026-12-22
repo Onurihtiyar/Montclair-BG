@@ -50,8 +50,9 @@ function buildTabs(){
   let h='<button class="tab live" data-v="live"><span class="livedot off" id="livetabdot"></span>Live</button>';
   MC.state.years.slice().reverse().forEach(y=>h+='<button class="tab" data-v="'+y+'">'+y+'</button>');
   h+='<button class="tab big" data-v="alltime">All-Time</button>';
+  h+='<a class="tab adm" href="control.html" style="margin-left:auto;text-decoration:none;display:inline-flex;align-items:center;gap:5px">🔒 Organizer</a>';
   const nav=document.getElementById('tabnav'); nav.innerHTML=h;
-  nav.querySelectorAll('.tab').forEach(b=>b.onclick=()=>render(b.dataset.v));
+  nav.querySelectorAll('button.tab').forEach(b=>b.onclick=()=>render(b.dataset.v));
 }
 function render(v){
   const host=document.getElementById('views');
