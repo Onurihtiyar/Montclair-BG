@@ -32,11 +32,17 @@
 
 <div class="pmodal" id="pmodal"><div class="pmcard" id="pmcard"></div></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="mc-live-config.js"></script>
 <script src="mc-core.js"></script>
+<script src="mc-tourney.js"></script>
+<script src="mc-live.js"></script>
 <script>
 /* ===== CONFIG ===== */
 const ADMIN_CODE = "montclair2026";   // <-- change to your own passcode
 const DRAFT_KEY  = "mc_roster_draft_v1";
+const TOURNEY_SEASON = 2027;          // season rated tournaments are saved into
 /* ================== */
 let draft=false;
 
@@ -52,7 +58,7 @@ try{if(sessionStorage.getItem('mc_admin')==='1'){document.getElementById('gate')
 async function boot(){
   const res=await MC.loadAll({useDraft:true, draftKey:DRAFT_KEY});
   if(!res.ok){document.getElementById('views').innerHTML='<section class="sec"><div class="empty"><div class="big">Data not found</div>Keep <code>data/players.json</code> next to this page (served over http, not file://).</div></section>';return;}
-  draft=res.draft; MC.initModal(); buildTabs(); render('players');
+  draft=res.draft; MC.initModal(); try{MCLIVE.init(window.MC_FIREBASE);}catch(e){} buildTabs(); render('players');
 }
 function buildTabs(){
   const nav=document.getElementById('tabnav');
@@ -67,10 +73,11 @@ function render(v){
     let html='';
     if(v==='players')html=renderPlayers();
     else if(v==='clubs')html=renderClubs();
-    else if(v==='tournament')html=renderTournament();
+    else if(v==='tournament')html='<div id="tmount"></div>';
     else if(v==='preview')html=renderPreview();
     sec.innerHTML=(draft?draftBanner():'')+html;
     bindAdmin(sec);
+    if(v==='tournament') MCT.mount('#tmount',{season:TOURNEY_SEASON, persistKey:'mc_tourney_v1', onRosterChange:saveDraft, onLive:(snap)=>{try{MCLIVE.publish(snap);}catch(e){}}});
   }
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===String(v)));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
@@ -91,10 +98,6 @@ function renderClubs(){
   return `<section class="sec"><div class="sh"><h2>Clubs</h2><span class="note pill">${MC.state.clubOrder.length}</span></div>
     <div class="tablewrap"><table><thead><tr><th>Logo</th><th>Club name</th><th>Logo file</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="toolbar"><input class="inp" id="newClubName" placeholder="New club name"><button class="btn pri" data-act="add-club">+ Add club</button><span style="flex:1"></span><button class="btn" data-act="export-roster">⬇ Export players.json</button></div></section>`;
-}
-function renderTournament(){
-  return `<section class="sec"><div class="sh"><h2>Run a Tournament</h2><span class="note">Swiss / two-life engine</span></div>
-    <div class="empty"><div class="big">Coming next 🛠</div>This is where you'll run a live event: pick entrants, generate pairings each round, enter results, and when it's done the engine writes the event into that season's JSON (and records head-to-head). We'll build this together next.</div></section>`;
 }
 function renderPreview(){
   const years=MC.state.years.filter(y=>MC.state.seasons[y].events.length);

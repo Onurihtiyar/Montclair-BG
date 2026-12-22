@@ -49,6 +49,7 @@ window.MC = (function(){
     for(const k in _sv) delete _sv[k];
     return {ok:true, draft:!!draft};
   }
+  function invalidate(){ for(const k in _sv) delete _sv[k]; }
   // for offline preview: set data directly
   function setData(roster, seasonsObj, years){
     applyRoster(roster); state.repo=roster; state.seasons={}; state.years=years.slice();
@@ -231,7 +232,7 @@ window.MC = (function(){
   return {
     START_YEAR, RULE, state,
     esc, pct, fmtPct, trimNum, slug, hue, initials, fmtDate, medal,
-    loadJSON, applyRoster, loadAll, setData,
+    loadJSON, applyRoster, loadAll, setData, invalidate,
     aggregate, rankPlayers, allEvents, derivePodium, seasonView,
     pname, clubName, clubLogo, pcell, clubText,
     renderAllTime, renderSeason,

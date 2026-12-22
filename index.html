@@ -19,20 +19,34 @@
 
 <nav class="topnav"><div class="wrap" id="tabnav"></div></nav>
 <main><div class="wrap" id="views"></div></main>
-<footer>Montclair Monthly Backgammon Grand Prix &middot; FM Gammon &middot; standings update after each monthly tournament.</footer>
+<footer>Montclair Monthly Backgammon Grand Prix &middot; FM Gammon &middot; standings update after each monthly tournament. &middot; <a href="control.html" style="color:var(--muted);text-decoration:underline;text-decoration-color:var(--gold)">Organizer login</a></footer>
 
 <div class="pmodal" id="pmodal"><div class="pmcard" id="pmcard"></div></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="mc-live-config.js"></script>
 <script src="mc-core.js"></script>
+<script src="mc-live.js"></script>
 <script>
+let liveSnap={active:false};
 async function boot(){
   const res=await MC.loadAll({useDraft:false});
   if(!res.ok){document.getElementById('views').innerHTML='<section class="sec"><div class="empty"><div class="big">Data not found</div>Deploy <code>data/players.json</code> next to this page (needs a web server, not file://).</div></section>';return;}
   document.getElementById('subhd').textContent='GRAND PRIX · UPDATED '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();
-  MC.initModal(); buildTabs(); render('alltime');
+  MC.initModal(); buildTabs();
+  try{ MCLIVE.init(window.MC_FIREBASE); }catch(e){}
+  MCLIVE.subscribe(s=>{
+    liveSnap=s||{active:false};
+    const sec=document.getElementById('view-live');
+    if(sec && sec.classList.contains('active')) sec.innerHTML=MCLIVE.renderLive(liveSnap);
+    const dot=document.getElementById('livetabdot');
+    if(dot) dot.className='livedot'+(liveSnap&&liveSnap.active?(liveSnap.complete?' done':''):' off');
+  });
+  render('alltime');
 }
 function buildTabs(){
-  let h='';
+  let h='<button class="tab live" data-v="live"><span class="livedot off" id="livetabdot"></span>Live</button>';
   MC.state.years.slice().reverse().forEach(y=>h+='<button class="tab" data-v="'+y+'">'+y+'</button>');
   h+='<button class="tab big" data-v="alltime">All-Time</button>';
   const nav=document.getElementById('tabnav'); nav.innerHTML=h;
@@ -42,7 +56,8 @@ function render(v){
   const host=document.getElementById('views');
   let sec=document.getElementById('view-'+v);
   if(!sec){sec=document.createElement('section');sec.className='view';sec.id='view-'+v;host.appendChild(sec);
-    sec.innerHTML=(v==='alltime')?MC.renderAllTime():MC.renderSeason(parseInt(v,10));}
+    if(v!=='live') sec.innerHTML=(v==='alltime')?MC.renderAllTime():MC.renderSeason(parseInt(v,10));}
+  if(v==='live') sec.innerHTML=MCLIVE.renderLive(liveSnap);   // always refresh the live view
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===String(v)));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
   window.scrollTo({top:0,behavior:'smooth'});
