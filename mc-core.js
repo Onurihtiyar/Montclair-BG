@@ -186,6 +186,7 @@ window.MC = (function(){
       const tl=ev.target.closest&&ev.target.closest('.tlink'); if(tl){openTitles(tl.getAttribute('data-tp'));return;}
       const pl=ev.target.closest&&ev.target.closest('.plink'); if(pl){openPlayer(pl.getAttribute('data-p'));return;}
       const et=ev.target.closest&&ev.target.closest('.etab'); if(et){selectEvent(+et.getAttribute('data-y'),+et.getAttribute('data-i'));return;}
+      const pt=ev.target.closest&&ev.target.closest('.pmtab'); if(pt){const pane=pt.getAttribute('data-pane'),card=pt.closest('.pmcard');if(card){card.querySelectorAll('.pmtab').forEach(t=>t.classList.toggle('on',t===pt));card.querySelectorAll('.pmpane').forEach(q=>q.classList.toggle('on',q.getAttribute('data-pane')===pane));}return;}
       const m=document.getElementById('pmodal'); if(m&&ev.target===m)closeModal();
       const x=ev.target.closest&&ev.target.closest('.pmx'); if(x)closeModal();
     });
@@ -202,9 +203,21 @@ window.MC = (function(){
     const runs=agg.runnerUpsN||0;
     let body='';evs.forEach(x=>{let fin,cls='';if(x.champ){fin='🏆 '+(x.co?'Co-champion':'Champion');cls=' class="pmrow-ch"';}else if(x.after===1&&x.rank===2){fin='🥈 Runner-up';}else{fin=ordP(x.rank)+' place';}body+='<tr'+cls+'><td>'+x.label+'</td><td>'+fin+'</td><td class="num"><span class="w">'+x.w+'</span>–<span class="l">'+x.l+'</span></td><td class="pts">'+trimNum(x.bp)+'</td></tr>';});
     const sub='<span class="clubtag'+(p.club?'':' muted')+'">'+clubLogo(p.club,'sm')+esc(clubName(p.club))+'</span> · '+evs.length+' events · '+agg.w+'–'+agg.l+' · '+trimNum(agg.pts)+' pts'+(titles?' · 🏆 '+trimNum(titles)+(titles>1?' titles':' title'):'')+(runs?' · 🥈 '+trimNum(runs)+(runs>1?' runner-ups':' runner-up'):'');
+    // head-to-head — only events that stored per-match results (2027 onwards)
+    const h2h={};
+    allEvents().forEach(e=>{ if(!e.matches) return; e.matches.forEach(m=>{
+      let opp=null; if(m.a===id)opp=m.b; else if(m.b===id)opp=m.a; else return;
+      if(!h2h[opp])h2h[opp]={p:0,w:0,l:0};
+      h2h[opp].p++; if(m.winner===id)h2h[opp].w++; else h2h[opp].l++;
+    });});
+    const opps=Object.keys(h2h).sort((a,b)=> h2h[b].p-h2h[a].p || h2h[b].w-h2h[a].w || pname(a).localeCompare(pname(b)));
+    let hbody=''; opps.forEach(o=>{const r=h2h[o],pct=r.p?Math.round(r.w/r.p*100):0;
+      hbody+='<tr><td class="nm">'+clubLogo(state.players[o]?state.players[o].club:null,'sm')+' '+esc(pname(o))+'</td><td class="num">'+r.p+'</td><td class="num"><span class="w">'+r.w+'</span>–<span class="l">'+r.l+'</span></td><td class="pts">'+pct+'%</td></tr>';});
     const card=document.getElementById('pmcard');
     card.innerHTML=`<div class="pmhd"><div><div class="pmname">${clubLogo(p.club,'sm')} ${esc(p.name)}</div><div class="pmsub">${sub}</div></div><button class="pmx" aria-label="Close">×</button></div>
-      <table class="pmtbl"><thead><tr><th>Event</th><th>Finish</th><th class="num">W–L</th><th class="pts">Pts</th></tr></thead><tbody>${body||'<tr><td colspan="4" style="color:#977c50;padding:14px 20px">No events recorded.</td></tr>'}</tbody></table>`;
+      <div class="pmtabs"><button class="pmtab on" data-pane="events">Tournaments</button><button class="pmtab" data-pane="h2h">Head-to-head</button></div>
+      <div class="pmpane on" data-pane="events"><table class="pmtbl"><thead><tr><th>Event</th><th>Finish</th><th class="num">W–L</th><th class="pts">Pts</th></tr></thead><tbody>${body||'<tr><td colspan="4" style="color:#977c50;padding:14px 20px">No events recorded.</td></tr>'}</tbody></table></div>
+      <div class="pmpane" data-pane="h2h"><table class="pmtbl"><thead><tr><th>Opponent</th><th class="num">Played</th><th class="num">W–L</th><th class="pts">Win%</th></tr></thead><tbody>${hbody||'<tr><td colspan="4" style="color:#977c50;padding:14px 20px">No head-to-head games recorded yet.</td></tr>'}</tbody></table><div class="pmnote">Head-to-head is recorded from 2027 onwards.</div></div>`;
     document.getElementById('pmodal').classList.add('on');
   }
 

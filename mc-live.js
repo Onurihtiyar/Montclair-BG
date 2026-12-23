@@ -31,6 +31,38 @@ window.MCLIVE = (function(){
     else { cb(readLocal()||{active:false}); setInterval(()=>cb(readLocal()||{active:false}), 2000); }
   }
 
+  // ---- permanent Grand Prix standings (hybrid: instant via Firebase + JSON backup via GitHub) ----
+  // Control panel: when a RATED tournament finishes, push its event here (keyed by date, so it adds
+  // one event without disturbing the others).
+  function publishEvent(season, ev){ if(db&&ev&&ev.date){ try{ db.ref('seasons/'+season+'/events/'+ev.date).set(ev); }catch(e){} } }
+  // Remove a recorded event (by date) from Firebase — standings drop it everywhere at once.
+  function deleteEvent(season, date){ if(db&&date){ try{ db.ref('seasons/'+season+'/events/'+date).remove(); }catch(e){} } }
+  // One-time read of all Firebase season events (resolves null if Firebase is off or slow).
+  function fetchSeasonsOnce(){
+    if(!db) return Promise.resolve(null);
+    return new Promise(res=>{ let done=false; const to=setTimeout(()=>{if(!done){done=true;res(null);}},4000);
+      db.ref('seasons').once('value').then(s=>{if(!done){done=true;clearTimeout(to);res(s.val()||null);}}).catch(()=>{if(!done){done=true;clearTimeout(to);res(null);}}); });
+  }
+  // Keep standings current without a reload.
+  function subscribeSeasons(cb){ if(db){ db.ref('seasons').on('value', s=>cb(s.val()||null)); } }
+  // Merge Firebase season events into MC.state (static data/<year>.json stays the base; Firebase adds/updates
+  // by date). Returns true if anything changed. Used by both the public site and the control panel.
+  function mergeSeasons(fb){
+    if(!fb) return false; let changed=false;
+    Object.keys(fb).forEach(y=>{ const yr=parseInt(y,10); if(!yr||!fb[y]) return;
+      if(!MC.state.seasons[yr]){ MC.state.seasons[yr]={year:yr,events:[]}; changed=true; }
+      if(MC.state.years.indexOf(yr)<0){ MC.state.years.push(yr); MC.state.years.sort((a,b)=>a-b); changed=true; }
+      const evObj=fb[y].events||{};
+      Object.keys(evObj).forEach(k=>{ const ev=evObj[k]; if(!ev||!ev.date) return;
+        const arr=MC.state.seasons[yr].events, i=arr.findIndex(e=>e.date===ev.date);
+        if(i>=0){ if(JSON.stringify(arr[i])!==JSON.stringify(ev)){ arr[i]=ev; changed=true; } }
+        else { arr.push(ev); changed=true; }
+      });
+      MC.state.seasons[yr].events.sort((a,b)=>a.date.localeCompare(b.date));
+    });
+    return changed;
+  }
+
   // ---- rendering ----
   function rankLabels(rows){                 // tie-aware rank ranges: "2-3", "4" ...
     const lab={}; let i=0;
@@ -107,5 +139,5 @@ window.MCLIVE = (function(){
     setTimeout(applySlide,0);   // sync classes to current slide after the DOM swaps in
     return html;
   }
-  return { init, publish, subscribe, renderLive, readLocal, startRotation };
+  return { init, publish, subscribe, renderLive, readLocal, startRotation, publishEvent, deleteEvent, fetchSeasonsOnce, subscribeSeasons, mergeSeasons };
 })();

@@ -58,11 +58,13 @@ try{if(sessionStorage.getItem('mc_admin')==='1'){document.getElementById('gate')
 async function boot(){
   const res=await MC.loadAll({useDraft:true, draftKey:DRAFT_KEY});
   if(!res.ok){document.getElementById('views').innerHTML='<section class="sec"><div class="empty"><div class="big">Data not found</div>Keep <code>data/players.json</code> next to this page (served over http, not file://).</div></section>';return;}
-  draft=res.draft; MC.initModal(); try{MCLIVE.init(window.MC_FIREBASE);}catch(e){} buildTabs(); render('players');
+  draft=res.draft; MC.initModal(); try{MCLIVE.init(window.MC_FIREBASE);}catch(e){}
+  try{ const fb=await MCLIVE.fetchSeasonsOnce(); MCLIVE.mergeSeasons(fb); if(MC.invalidate)MC.invalidate(); }catch(e){}  // pull in events already published to Firebase so exports stay complete
+  buildTabs(); render('players');
 }
 function buildTabs(){
   const nav=document.getElementById('tabnav');
-  nav.innerHTML='<button class="tab" data-v="players">Players</button><button class="tab" data-v="clubs">Clubs</button><button class="tab" data-v="tournament">Run Tournament</button><button class="tab" data-v="preview">Preview Standings</button>';
+  nav.innerHTML='<button class="tab" data-v="players">Players</button><button class="tab" data-v="clubs">Clubs</button><button class="tab" data-v="tournament">Run Tournament</button><button class="tab" data-v="tournaments">Tournaments</button><button class="tab" data-v="preview">Preview Standings</button>';
   nav.querySelectorAll('.tab').forEach(b=>b.onclick=()=>render(b.dataset.v));
 }
 function rerender(keep){document.getElementById('views').innerHTML='';buildTabs();render(keep||'players');}
@@ -74,10 +76,11 @@ function render(v){
     if(v==='players')html=renderPlayers();
     else if(v==='clubs')html=renderClubs();
     else if(v==='tournament')html='<div id="tmount"></div>';
+    else if(v==='tournaments')html=renderTournaments();
     else if(v==='preview')html=renderPreview();
     sec.innerHTML=(draft?draftBanner():'')+html;
     bindAdmin(sec);
-    if(v==='tournament') MCT.mount('#tmount',{season:TOURNEY_SEASON, persistKey:'mc_tourney_v1', onRosterChange:saveDraft, onLive:(snap)=>{try{MCLIVE.publish(snap);}catch(e){}}});
+    if(v==='tournament') MCT.mount('#tmount',{season:TOURNEY_SEASON, persistKey:'mc_tourney_v1', onRosterChange:saveDraft, onLive:(snap)=>{try{MCLIVE.publish(snap);}catch(e){}}, onSeasonEvent:(S,ev)=>{try{MCLIVE.publishEvent(S,ev);}catch(e){}}});
   }
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.v===String(v)));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));
@@ -104,6 +107,27 @@ function renderPreview(){
   const latest=years.length?Math.max(...years):MC.START_YEAR;
   return MC.renderAllTime()+MC.renderSeason(latest);
 }
+function renderTournaments(){
+  const years=MC.state.years.filter(y=>MC.state.seasons[y].events.length).sort((a,b)=>b-a);
+  if(!years.length) return '<section class="sec"><div class="empty"><div class="big">No recorded tournaments yet</div>Finish a <b>Rated</b> tournament in “Run Tournament” to record it here.</div></section>';
+  let html='<div class="banner" style="background:#fbf4e6;border-color:#ecdcbe"><b>Recorded (official) tournaments.</b> Delete updates the live standings instantly; the refreshed JSON downloads — commit it to data/&lt;year&gt;.json to make it permanent.</div>';
+  years.forEach(y=>{
+    const evs=MC.state.seasons[y].events.slice().sort((a,b)=>b.date.localeCompare(a.date));
+    let rows='';
+    evs.forEach(e=>{
+      const champs=(e.champions||[]).map(id=>MC.pname(id)).join(', ')||'—';
+      const co=(e.champions||[]).length>1;
+      rows+='<tr><td style="white-space:nowrap">'+MC.fmtDate(e.date)+'</td><td>'+(e.players||(e.results?e.results.length:0))+'</td><td>🏆 '+(co?'Co-champions: ':'')+MC.esc(champs)+'</td><td style="text-align:right"><button class="btn sm danger" data-act="del-event" data-y="'+y+'" data-d="'+MC.esc(e.date)+'">Delete</button></td></tr>';
+    });
+    html+='<section class="sec"><div class="sh"><h2>'+y+'</h2><span class="note pill">'+evs.length+'</span><span style="flex:1"></span><button class="btn sm" data-act="export-season" data-y="'+y+'">⬇ Export '+y+'.json</button></div>'
+      +'<div class="tablewrap"><table><thead><tr><th>Date</th><th>Players</th><th>Champion</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
+  });
+  return html;
+}
+function exportSeason(y){
+  const out={season:y,events:MC.state.seasons[y].events.slice().sort((a,b)=>a.date.localeCompare(b.date))};
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=y+'.json';a.click();URL.revokeObjectURL(a.href);
+}
 
 /* ===== admin actions ===== */
 function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(rosterObj()));}catch(e){}draft=true;}
@@ -118,6 +142,15 @@ function bindAdmin(scope){
   scope.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
     const act=b.dataset.act,id=b.dataset.id;
     if(act==='export-roster'){exportRoster();}
+    else if(act==='export-season'){exportSeason(+b.dataset.y);}
+    else if(act==='del-event'){const y=+b.dataset.y,d=b.dataset.d;
+      if(confirm('Delete the '+MC.fmtDate(d)+' tournament from '+y+'?\n\nThis removes it from the live standings right away. The updated '+y+'.json will download — commit it to data/'+y+'.json to make the change permanent.')){
+        MC.state.seasons[y].events=MC.state.seasons[y].events.filter(e=>e.date!==d);
+        try{MCLIVE.deleteEvent(y,d);}catch(e){}
+        if(MC.invalidate)MC.invalidate();
+        exportSeason(y);
+        rerender('tournaments');
+      }}
     else if(act==='discard-draft'){if(confirm('Discard local changes and reload the published version?')){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}MC.applyRoster(MC.state.repo);draft=false;rerender('players');}}
     else if(act==='del-player'){if(confirm('Remove '+MC.pname(id)+' from the roster? (Does not change past results.)')){delete MC.state.players[id];saveDraft();rerender('players');}}
     else if(act==='add-player'){const nm=(document.getElementById('newPlayerName').value||'').trim();if(!nm)return;const cl=document.getElementById('newPlayerClub').value||null;const pid=uniqueId(MC.slug(nm));MC.state.players[pid]={id:pid,name:nm,club:cl};saveDraft();rerender('players');}

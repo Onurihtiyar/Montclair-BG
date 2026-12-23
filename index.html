@@ -30,12 +30,14 @@
 <script src="mc-live.js"></script>
 <script>
 let liveSnap={active:false};
+let currentView='live';
 async function boot(){
   const res=await MC.loadAll({useDraft:false});
   if(!res.ok){document.getElementById('views').innerHTML='<section class="sec"><div class="empty"><div class="big">Data not found</div>Deploy <code>data/players.json</code> next to this page (needs a web server, not file://).</div></section>';return;}
   document.getElementById('subhd').textContent='GRAND PRIX · UPDATED '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}).toUpperCase();
-  MC.initModal(); buildTabs();
   try{ MCLIVE.init(window.MC_FIREBASE); }catch(e){}
+  try{ const fb=await MCLIVE.fetchSeasonsOnce(); MCLIVE.mergeSeasons(fb); if(MC.invalidate)MC.invalidate(); }catch(e){}  // pull in permanent standings from Firebase (hybrid)
+  MC.initModal(); buildTabs();
   MCLIVE.subscribe(s=>{
     liveSnap=s||{active:false};
     const sec=document.getElementById('view-live');
@@ -44,8 +46,13 @@ async function boot(){
     if(dot) dot.className='livedot'+(liveSnap&&liveSnap.active?(liveSnap.complete?' done':''):' off');
   });
   MCLIVE.startRotation(8);   // auto-rotate the live side panel every 8s
+  MCLIVE.subscribeSeasons(fb=>{ if(MCLIVE.mergeSeasons(fb)){ if(MC.invalidate)MC.invalidate(); rebuildStandings(); } });  // standings update without a reload
   const yrs=MC.state.years.filter(y=>MC.state.seasons[y]&&MC.state.seasons[y].events.length);
   render(yrs.length?Math.max.apply(null,yrs):'alltime');   // open on the most recent season that has tournaments
+}
+function rebuildStandings(){
+  document.querySelectorAll('.view').forEach(s=>{ if(s.id!=='view-live') s.remove(); });  // drop cached season/all-time so they recompute
+  buildTabs(); render(currentView);
 }
 function buildTabs(){
   let h='<button class="tab live" data-v="live"><span class="livedot off" id="livetabdot"></span>Live</button>';
@@ -56,6 +63,7 @@ function buildTabs(){
   nav.querySelectorAll('button.tab').forEach(b=>b.onclick=()=>render(b.dataset.v));
 }
 function render(v){
+  currentView=v;
   const host=document.getElementById('views');
   let sec=document.getElementById('view-'+v);
   if(!sec){sec=document.createElement('section');sec.className='view';sec.id='view-'+v;host.appendChild(sec);

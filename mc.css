@@ -108,6 +108,13 @@ footer{text-align:center;color:#8a7458;font-size:12.5px;padding:22px 0 10px;line
 .pmtbl td.num,.pmtbl th.num,.pmtbl td.pts,.pmtbl th.pts{text-align:right}
 .pmtbl td.pts{font-weight:700;color:#7a5a2a}
 .pmrow-ch td{background:#fbf1d6}
+.pmtabs{display:flex;gap:4px;padding:8px 16px 0;background:#faf5ea;border-bottom:1px solid var(--line)}
+.pmtab{appearance:none;border:0;background:none;cursor:pointer;font-family:'Oswald';font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:#9a7d52;padding:8px 12px;border-bottom:3px solid transparent}
+.pmtab:hover{color:var(--brown)}
+.pmtab.on{color:var(--brown);border-bottom-color:var(--gold)}
+.pmpane{display:none}
+.pmpane.on{display:block}
+.pmnote{padding:10px 20px 14px;font-size:12px;color:#977c50;font-style:italic}
 
 /* ===== admin (control panel) ===== */
 .admbar{background:#2f1a08;color:#f3e2cc;font-size:.8rem;padding:7px 0}

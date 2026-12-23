@@ -310,7 +310,8 @@ window.MCT = (function(){
       const out={season:S,events:ss.events.slice().sort((a,b)=>a.date.localeCompare(b.date))};
       const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=S+'.json';a.click();URL.revokeObjectURL(a.href);
       if(MC.invalidate)MC.invalidate();
-      alert('Saved! '+S+'.json downloaded — upload it to data/'+S+'.json on GitHub to publish.\n\n'+champ+'.\n\nIf you added new players, also Export players.json and upload it.');
+      if(OPT.onSeasonEvent){ try{ OPT.onSeasonEvent(S, ev); }catch(e){} }   // publish to Firebase so standings update everywhere instantly
+      alert('Saved! Standings updated live.\n\n'+champ+'.\n\n'+S+'.json also downloaded — commit it to data/'+S+'.json on GitHub as the permanent backup.\n\nIf you added new players, also Export players.json and commit it.');
     }
     try{document.getElementById('pmodal').classList.remove('on');}catch(e){}
     T=null; try{localStorage.removeItem(key());}catch(e){} emitLive(); render();
