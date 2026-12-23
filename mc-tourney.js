@@ -28,7 +28,8 @@ window.MCT = (function(){
     const recent=T.matches.filter(m=>m.done).slice().sort((a,b)=>b.id-a.id).slice(0,5)
       .map(m=> m.bye?{bye:m.a,r:rbById[m.id]}:{w:m.winner,l:(m.a===m.winner?m.b:m.a),r:rbById[m.id]});
     const activeMatches=T.matches.filter(m=>!m.done&&!m.bye).map(m=>({a:m.a,b:m.b,r:st[m.a].g+1}));
-    return {active:true, date:T.date, rated:!!T.rated, complete:complete, players:liveP.length, gamesPer:G, standings:standings, recent:recent, activeMatches:activeMatches, updated:Date.now()};
+    const waiting=liveP.filter(p=>!st[p].active&&st[p].g<G).map(p=>({id:p,w:st[p].w-st[p].byes,l:st[p].l,b:st[p].byes,g:st[p].g}));
+    return {active:true, date:T.date, rated:!!T.rated, complete:complete, players:liveP.length, gamesPer:G, standings:standings, recent:recent, activeMatches:activeMatches, waiting:waiting, updated:Date.now()};
   }
   function emitLive(){ if(OPT.onLive){ try{ OPT.onLive(liveSnapshot()); }catch(e){} } }
   function uniqueId(base){let id=base||'player',n=2;while(MC.state.players[id]||MC.state.clubs[id]){id=(base||'player')+'-'+n++;}return id;}

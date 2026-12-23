@@ -1,14 +1,15 @@
 /* ============================================================
    Firebase config for the LIVE tournament view (remote spectators).
-   Leave databaseURL EMPTY to keep the Live tab local-only (same device, no backend).
-   To enable remote live viewing, create a free Firebase project, turn on the
-   Realtime Database, and paste its config values below. (These keys are meant to
-   be public — access is controlled by the database rules, not by hiding them.)
+   These values are public (they ship in client code — access is controlled
+   by the Realtime Database Rules, not by hiding them).
+   Leave databaseURL EMPTY to turn remote live off (same-device only).
    ============================================================ */
 window.MC_FIREBASE = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",   // e.g. "https://montclair-bg-default-rtdb.firebaseio.com"
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyAaJGnH6SmhxcW8n39rkIm5qJJRExpD4hs",
+  authDomain: "montclair-bg.firebaseapp.com",
+  databaseURL: "https://montclair-bg-default-rtdb.firebaseio.com",
+  projectId: "montclair-bg",
+  storageBucket: "montclair-bg.firebasestorage.app",
+  messagingSenderId: "736781304223",
+  appId: "1:736781304223:web:42f016dc3859d58fb5bdaa"
 };

@@ -196,6 +196,16 @@ input.inp:focus,select.inp:focus{outline:2px solid #ecd3a0;border-color:var(--go
 .liverec .lrrow{display:flex;align-items:center;gap:7px;padding:6px 8px;border-bottom:1px solid #f0e9da;font-size:13.5px}
 .liverec .lrrow:last-child{border-bottom:0}
 .lrr{min-width:26px;text-align:center;flex:0 0 auto;font-family:'Oswald';font-size:11px;font-weight:700;color:var(--accent);background:#f7ecd8;border:1px solid #ecdcbe;border-radius:5px;padding:1px 4px}
+.liveslide{display:none}
+.liveslide.on{display:block;animation:lfade .35s ease}
+@keyframes lfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.livedots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.livedotnav{width:7px;height:7px;border-radius:50%;background:#d8c7a4}
+.livedotnav.on{background:var(--accent)}
+.upwrap{display:flex;flex-wrap:wrap;gap:6px}
+.upchip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 5px;font-size:12.5px;font-weight:600}
+.upchip small{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.upchip .clogo,.upchip .fb{flex:0 0 auto}
 .recrow{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid #f0e9da;font-size:14px}
 .recrow:last-child{border-bottom:0}
 .recrow .rnum{min-width:34px;text-align:center;flex:0 0 auto;font-family:'Oswald';font-size:12px;font-weight:700;color:var(--accent);background:#f7ecd8;border:1px solid #ecdcbe;border-radius:5px;padding:1px 4px}

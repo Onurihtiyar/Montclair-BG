@@ -45,6 +45,21 @@ window.MCLIVE = (function(){
       +'<span class="lsnm">'+logo(r.id,'sm')+' '+esc(P(r.id))+(r.wd?' <span class="lswd">withdrew</span>':'')+'</span>'
       +'<span class="lsrec"><b>'+r.w+'</b>–'+r.l+(r.b?'–'+r.b:'')+'</span></div>';
   }
+  // --- rotating side panel ---
+  let slideIx=0, rotTimer=null, rotSec=8, dotsBound=false, SLIDES=2;
+  function applySlide(){
+    const sl=document.querySelectorAll('.liveslide'); if(!sl.length) return;
+    const n=sl.length; const ix=((slideIx%n)+n)%n;
+    sl.forEach((el,i)=>el.classList.toggle('on',i===ix));
+    document.querySelectorAll('.livedotnav').forEach((el,i)=>el.classList.toggle('on',i===ix));
+  }
+  function startRotation(sec){
+    rotSec=sec||8;
+    if(rotTimer) clearInterval(rotTimer);
+    rotTimer=setInterval(()=>{ const n=document.querySelectorAll('.liveslide').length; if(n<2) return; slideIx=(slideIx+1)%n; applySlide(); }, rotSec*1000);
+    if(!dotsBound){ dotsBound=true; document.addEventListener('click',e=>{ const d=e.target.closest&&e.target.closest('.livedotnav'); if(!d)return; const all=[].slice.call(document.querySelectorAll('.livedotnav')); const i=all.indexOf(d); if(i>=0){ slideIx=i; applySlide(); startRotation(rotSec); } }); }
+  }
+
   function renderLive(snap){
     if(!snap || !snap.active){
       return '<section class="sec livewrap"><div class="liveempty">'
@@ -56,19 +71,25 @@ window.MCLIVE = (function(){
     const S=snap.standings||[];
     const lab=rankLabels(S);
     let body=''; S.forEach((r,i)=>{ body+=stRow(r,lab[i]); });
-    // last results
+    // slide 2 — latest results
     let rec=''; (snap.recent||[]).forEach(m=>{
       if(m.bye){ rec+='<div class="lrrow"><span class="lrr">R'+(m.r||'?')+'</span>'+logo(m.bye,'sm')+'<b>'+esc(P(m.bye))+'</b> <span class="recbye">BYE · win</span></div>'; }
       else { rec+='<div class="lrrow"><span class="lrr">R'+(m.r||'?')+'</span>'+logo(m.w,'sm')+'<b>'+esc(P(m.w))+'</b> <span class="muted">def.</span> '+esc(P(m.l))+'</div>'; }
     });
     if(!rec) rec='<div class="muted" style="padding:6px 2px">No results yet.</div>';
-    // currently playing (optional, compact)
+    // slide 1 — now playing + up next
     let act=''; (snap.activeMatches||[]).forEach(m=>{ act+='<div class="lrrow"><span class="lrr">R'+(m.r||'?')+'</span>'+logo(m.a,'sm')+'<b>'+esc(P(m.a))+'</b> <span class="vs">vs</span> '+logo(m.b,'sm')+'<b>'+esc(P(m.b))+'</b></div>'; });
+    if(!act) act='<div class="muted" style="padding:6px 2px">No matches on right now.</div>';
+    let wait=''; (snap.waiting||[]).forEach(w=>{ wait+='<span class="upchip">'+logo(w.id,'sm')+esc(P(w.id))+'<small>'+w.w+'–'+w.l+(w.b?'–'+w.b:'')+'</small></span>'; });
+    if(!wait) wait='<div class="muted" style="padding:2px">—</div>';
+    const slide1='<div class="livehd">Now playing</div><div class="liverec">'+act+'</div>'
+      +'<div class="livehd" style="margin-top:12px">Up next</div><div class="upwrap">'+wait+'</div>';
+    const slide2='<div class="livehd">Latest results</div><div class="liverec">'+rec+'</div>';
 
     const when=snap.date?MC.fmtDate(snap.date):'';
     const badge=snap.rated?'<span class="rbadge rated">RATED</span>':'<span class="rbadge unrated">UNRATED · TEST</span>';
     const status=snap.complete?'<span class="livedot done"></span> Complete':'<span class="livedot"></span> Live';
-    return '<section class="sec livewrap">'
+    const html='<section class="sec livewrap">'
       +'<div class="sh"><h2>'+esc(when)+' — '+status+'</h2><span class="note">'+badge+' · '+(snap.players||S.length)+' players</span></div>'
       +'<div class="livegrid">'
         +'<div class="livecol">'
@@ -76,10 +97,13 @@ window.MCLIVE = (function(){
           +'<div class="livestand">'+body+'</div>'
         +'</div>'
         +'<div class="livecol livecol2">'
-          +(act?('<div class="livehd">On now</div><div class="liverec">'+act+'</div>'):'')
-          +'<div class="livehd">Latest results</div><div class="liverec">'+rec+'</div>'
+          +'<div class="liveslide'+(slideIx%SLIDES===0?' on':'')+'">'+slide1+'</div>'
+          +'<div class="liveslide'+(slideIx%SLIDES===1?' on':'')+'">'+slide2+'</div>'
+          +'<div class="livedots"><span class="livedotnav'+(slideIx%SLIDES===0?' on':'')+'"></span><span class="livedotnav'+(slideIx%SLIDES===1?' on':'')+'"></span></div>'
         +'</div>'
       +'</div></section>';
+    setTimeout(applySlide,0);   // sync classes to current slide after the DOM swaps in
+    return html;
   }
-  return { init, publish, subscribe, renderLive, readLocal };
+  return { init, publish, subscribe, renderLive, readLocal, startRotation };
 })();
