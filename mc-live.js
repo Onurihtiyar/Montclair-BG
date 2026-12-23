@@ -77,13 +77,15 @@ window.MCLIVE = (function(){
       else { rec+='<div class="lrrow"><span class="lrr">R'+(m.r||'?')+'</span>'+logo(m.w,'sm')+'<b>'+esc(P(m.w))+'</b> <span class="muted">def.</span> '+esc(P(m.l))+'</div>'; }
     });
     if(!rec) rec='<div class="muted" style="padding:6px 2px">No results yet.</div>';
-    // slide 1 — now playing + up next
-    let act=''; (snap.activeMatches||[]).forEach(m=>{ act+='<div class="lrrow"><span class="lrr">R'+(m.r||'?')+'</span>'+logo(m.a,'sm')+'<b>'+esc(P(m.a))+'</b> <span class="vs">vs</span> '+logo(m.b,'sm')+'<b>'+esc(P(m.b))+'</b></div>'; });
+    // slide 1 — now playing (with match numbers) + up next (next-round preview)
+    let act=''; (snap.activeMatches||[]).forEach(m=>{ act+='<div class="lrrow"><span class="lrr">#'+m.id+'</span>'+logo(m.a,'sm')+'<b>'+esc(P(m.a))+'</b> <span class="vs">vs</span> '+logo(m.b,'sm')+'<b>'+esc(P(m.b))+'</b><span class="mr">R'+(m.r||'?')+'</span></div>'; });
     if(!act) act='<div class="muted" style="padding:6px 2px">No matches on right now.</div>';
-    let wait=''; (snap.waiting||[]).forEach(w=>{ wait+='<span class="upchip">'+logo(w.id,'sm')+esc(P(w.id))+'<small>'+w.w+'–'+w.l+(w.b?'–'+w.b:'')+'</small></span>'; });
-    if(!wait) wait='<div class="muted" style="padding:2px">—</div>';
+    const pside=e=> (e.id)?(logo(e.id,'sm')+'<b>'+esc(P(e.id))+'</b>'):'<span class="slot">'+esc(e.s||'')+'</span>';
+    let up=''; (snap.preview||[]).forEach(pr=>{ up+='<div class="lrrow">'+pside(pr.a)+'<span class="vs">vs</span>'+pside(pr.b)+'</div>'; });
+    if(!up) up='<div class="muted" style="padding:6px 2px">'+(snap.previewPending?'Set once this round’s results are in.':'—')+'</div>';
+    else if(snap.previewPending) up+='<div class="muted" style="font-size:.85em;padding:4px 2px">+ more lock in as results come.</div>';
     const slide1='<div class="livehd">Now playing</div><div class="liverec">'+act+'</div>'
-      +'<div class="livehd" style="margin-top:12px">Up next</div><div class="upwrap">'+wait+'</div>';
+      +'<div class="livehd" style="margin-top:12px">Up next — next round</div><div class="liverec">'+up+'</div>';
     const slide2='<div class="livehd">Latest results</div><div class="liverec">'+rec+'</div>';
 
     const when=snap.date?MC.fmtDate(snap.date):'';

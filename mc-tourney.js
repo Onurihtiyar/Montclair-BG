@@ -27,9 +27,12 @@ window.MCT = (function(){
     T.matches.slice().sort((a,b)=>a.id-b.id).forEach(m=>{if(!m.done)return;rbById[m.id]=gc[m.a]+1;gc[m.a]++;if(!m.bye)gc[m.b]++;});
     const recent=T.matches.filter(m=>m.done).slice().sort((a,b)=>b.id-a.id).slice(0,5)
       .map(m=> m.bye?{bye:m.a,r:rbById[m.id]}:{w:m.winner,l:(m.a===m.winner?m.b:m.a),r:rbById[m.id]});
-    const activeMatches=T.matches.filter(m=>!m.done&&!m.bye).map(m=>({a:m.a,b:m.b,r:st[m.a].g+1}));
-    const waiting=liveP.filter(p=>!st[p].active&&st[p].g<G).map(p=>({id:p,w:st[p].w-st[p].byes,l:st[p].l,b:st[p].byes,g:st[p].g}));
-    return {active:true, date:T.date, rated:!!T.rated, complete:complete, players:liveP.length, gamesPer:G, standings:standings, recent:recent, activeMatches:activeMatches, waiting:waiting, updated:Date.now()};
+    const activeMatches=T.matches.filter(m=>!m.done&&!m.bye).map(m=>({id:m.id,a:m.a,b:m.b,r:st[m.a].g+1}));
+    const pv=previewNext(st);
+    const pvSide=e=> e.id?{id:e.id}:{s:e.lbl};
+    const preview=(pv?pv.pairs:[]).map(pr=>({a:pvSide(pr.a),b:pvSide(pr.b)}));
+    const previewPending=pv?!!pv.pending:false;
+    return {active:true, date:T.date, rated:!!T.rated, complete:complete, players:liveP.length, gamesPer:G, standings:standings, recent:recent, activeMatches:activeMatches, preview:preview, previewPending:previewPending, updated:Date.now()};
   }
   function emitLive(){ if(OPT.onLive){ try{ OPT.onLive(liveSnapshot()); }catch(e){} } }
   function uniqueId(base){let id=base||'player',n=2;while(MC.state.players[id]||MC.state.clubs[id]){id=(base||'player')+'-'+n++;}return id;}

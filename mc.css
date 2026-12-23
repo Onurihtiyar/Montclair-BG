@@ -196,6 +196,9 @@ input.inp:focus,select.inp:focus{outline:2px solid #ecd3a0;border-color:var(--go
 .liverec .lrrow{display:flex;align-items:center;gap:7px;padding:6px 8px;border-bottom:1px solid #f0e9da;font-size:13.5px}
 .liverec .lrrow:last-child{border-bottom:0}
 .lrr{min-width:26px;text-align:center;flex:0 0 auto;font-family:'Oswald';font-size:11px;font-weight:700;color:var(--accent);background:#f7ecd8;border:1px solid #ecdcbe;border-radius:5px;padding:1px 4px}
+.liverec .mr{margin-left:auto;flex:0 0 auto;font-family:'Oswald';font-size:11px;font-weight:700;color:var(--muted)}
+.liverec .slot{color:#8a7a56;font-style:italic;font-weight:600}
+.liverec .vs{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;margin:0 2px;flex:0 0 auto}
 .liveslide{display:none}
 .liveslide.on{display:block;animation:lfade .35s ease}
 @keyframes lfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
