@@ -226,19 +226,17 @@ window.MCT = (function(){
   }
   function setup(){
     const ids=Object.keys(MC.state.players).sort((a,b)=>P(a).localeCompare(P(b)));
-    let list='';ids.forEach(id=>{list+='<label class="entrow"><input type="checkbox" data-ent="'+esc(id)+'"> '+logo(id,'sm')+' <span>'+esc(P(id))+'</span></label>';});
+    let list='';ids.forEach(id=>{list+='<div class="entrow"><label class="entpick"><input type="checkbox" data-ent="'+esc(id)+'"> '+logo(id,'sm')+' <span>'+esc(P(id))+'</span></label><button type="button" class="entpol" data-pol="'+esc(id)+'" data-out="0">2 losses: Keep</button></div>';});
     const today=new Date().toISOString().slice(0,10);
     return '<section class="sec"><div class="sh"><h2>New Tournament</h2><span class="note">'+GAMES_PER+' games each · co-champions on ties</span></div>'
       +'<div class="pad">'
       +'<div class="fld"><label>Type</label>'
       +'<label class="radrow"><input type="radio" name="trated" value="1"'+(OPT.ratedDefault!==false?' checked':'')+'> <b>Rated</b> — counts toward the Montclair Grand Prix ('+season()+')</label>'
       +'<label class="radrow"><input type="radio" name="trated" value="0"'+(OPT.ratedDefault===false?' checked':'')+'> <b>Unrated</b> — practice / test, not saved</label></div>'
-      +'<div class="fld"><label>Withdrawals</label>'
-      +'<label class="radrow"><input type="radio" name="tdrop" value="0" checked> <b>Manual</b> — your call, per player: use the <b>Withdraw</b> button to drop anyone (e.g. after a 2nd loss); no pop-ups, everyone you don\u2019t withdraw keeps playing</label>'
-      +'<label class="radrow"><input type="radio" name="tdrop" value="1"> <b>Auto</b> — a 2nd loss withdraws a player automatically</label></div>'
       +'<div class="fld"><label>Event date</label><input class="inp" id="tDate" type="date" value="'+today+'"></div>'
       +'<div class="fld"><label>Entrants <span class="pill" id="tCount">0</span></label>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input class="inp" id="tSearch" placeholder="Search…" style="max-width:220px"><button class="btn sm" data-tact="selall">Select all</button><button class="btn sm" data-tact="selnone">Clear</button></div>'
+      +'<div class="note" style="margin:0 0 6px">Per player, pick what happens at their 2nd loss: <b style="color:#2f6b34">Keep</b> = plays on · <b style="color:#b23b3b">Out</b> = auto-withdraws. No pop-ups during play; you can still withdraw anyone by hand from the bench.</div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input class="inp" id="tSearch" placeholder="Search…" style="max-width:220px"><button class="btn sm" data-tact="selall">Select all</button><button class="btn sm" data-tact="selnone">Clear</button><span style="flex:1"></span><button class="btn sm" data-tact="allkeep">All: Keep</button><button class="btn sm" data-tact="allout">All: Out</button></div>'
       +'<div class="entlist" id="tEnt">'+list+'</div></div>'
       +'<div class="fld"><label>Add a new player (also added to the roster)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="tNew" placeholder="Full name" style="max-width:220px"><select class="inp" id="tNewClub" style="max-width:180px">'+clubOptions('')+'</select><button class="btn sm" data-tact="addnew">+ Add</button></div></div>'
       +'<button class="btn pri" data-tact="start">▶ Start tournament</button>'
@@ -306,7 +304,7 @@ window.MCT = (function(){
     let ru=[]; if(champions.length===1){const rest=elig.filter(p=>st[p].w<maxW);if(rest.length){const m2=Math.max.apply(null,rest.map(p=>st[p].w));ru=rest.filter(p=>st[p].w===m2);}}
     const champ='Champion'+(champions.length>1?'s':'')+': '+champions.map(x=>P(x)).join(', ');
     if(T.rated){
-      const matches=T.matches.filter(m=>m.done&&!m.bye).map(m=>({a:m.a,b:m.b,winner:m.winner}));
+      const matches=T.matches.filter(m=>m.done).map(m=>({a:m.a,b:m.b,winner:m.winner,round:m.round||null,bye:!!m.bye}));
       const ev={date:T.date,players:T.players.length,results:results,champions:champions,runnersUp:ru,matches:matches};
       const S=season(), ss=MC.state.seasons[S]||(MC.state.seasons[S]={year:S,events:[]});
       ss.events=ss.events.filter(e=>e.date!==ev.date); ss.events.push(ev);
@@ -324,16 +322,21 @@ window.MCT = (function(){
     const srch=s.querySelector('#tSearch'); if(srch)srch.oninput=()=>{const q=srch.value.toLowerCase();s.querySelectorAll('#tEnt .entrow').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';});};
     const cnt=()=>{const c=s.querySelector('#tCount');if(c)c.textContent=s.querySelectorAll('#tEnt input:checked').length;};
     s.querySelectorAll('#tEnt input').forEach(i=>i.onchange=cnt); cnt();
+    const setPol=(b,out)=>{b.dataset.out=out?'1':'0';b.textContent='2 losses: '+(out?'Out':'Keep');b.classList.toggle('on',!!out);};
+    s.querySelectorAll('.entpol').forEach(b=>b.onclick=(e)=>{e.preventDefault();e.stopPropagation();setPol(b,b.dataset.out!=='1');});
     s.querySelectorAll('[data-tact]').forEach(btn=>btn.onclick=()=>{
       const act=btn.dataset.tact;
       if(act==='selall'){s.querySelectorAll('#tEnt .entrow').forEach(r=>{if(r.style.display!=='none')r.querySelector('input').checked=true;});cnt();}
       else if(act==='selnone'){s.querySelectorAll('#tEnt input').forEach(i=>i.checked=false);cnt();}
+      else if(act==='allkeep'){s.querySelectorAll('.entpol').forEach(b=>setPol(b,false));}
+      else if(act==='allout'){s.querySelectorAll('.entpol').forEach(b=>setPol(b,true));}
       else if(act==='addnew'){const nm=(s.querySelector('#tNew').value||'').trim();if(!nm)return;const cl=s.querySelector('#tNewClub').value||null;const pid=uniqueId(MC.slug(nm));MC.state.players[pid]={id:pid,name:nm,club:cl};if(OPT.onRosterChange)OPT.onRosterChange();render();}
-      else if(act==='start'){const ents=[...s.querySelectorAll('#tEnt input:checked')].map(i=>i.dataset.ent);if(ents.length<2){alert('Pick at least 2 players.');return;}const rated=(s.querySelector('input[name=trated]:checked')||{}).value!=='0';const dropAt2=(s.querySelector('input[name=tdrop]:checked')||{}).value==='1';const date=s.querySelector('#tDate').value||new Date().toISOString().slice(0,10);T={date:date,rated:rated,dropAt2:dropAt2,gamesPer:GAMES_PER,players:ents,withdrawn:[],matches:[],nextId:1};save();pair();render();}
+      else if(act==='start'){const ents=[...s.querySelectorAll('#tEnt input:checked')].map(i=>i.dataset.ent);if(ents.length<2){alert('Pick at least 2 players.');return;}const rated=(s.querySelector('input[name=trated]:checked')||{}).value!=='0';const outset=[...s.querySelectorAll('.entpol')].filter(b=>b.dataset.out==='1'&&ents.includes(b.dataset.pol)).map(b=>b.dataset.pol);const date=s.querySelector('#tDate').value||new Date().toISOString().slice(0,10);T={date:date,rated:rated,outset:outset,gamesPer:GAMES_PER,players:ents,withdrawn:[],matches:[],nextId:1};save();pair();render();}
       else if(act==='pair'){pair();render();}
       else if(act==='win'){const m=T.matches.find(x=>x.id==btn.dataset.m);if(m&&!m.done){m.done=true;m.winner=btn.dataset.w;save();
         const loser=(m.a===m.winner)?m.b:m.a; const st2=stats();
-        if(T.dropAt2 && loser && !T.withdrawn.includes(loser) && st2[loser].l>=2 && st2[loser].g<T.gamesPer){ T.withdrawn.push(loser); save(); }  // "Out at 2 losses" set up front — no per-loss prompt
+        const outAtL2 = T.outset ? T.outset.includes(loser) : T.dropAt2;   // per-player policy chosen at setup — no pop-ups
+        if(outAtL2 && loser && !T.withdrawn.includes(loser) && st2[loser].l>=2 && st2[loser].g<T.gamesPer){ T.withdrawn.push(loser); save(); }
         pair();render();}}
       else if(act==='bye'){const bp=btn.dataset.p;addBye(bp,(stats()[bp].g)+1);save();pair();render();}
       else if(act==='wd'){const p=btn.dataset.p;if(!confirm(P(p)+' withdraws?'))return;const open=T.matches.find(x=>!x.done&&(x.a===p||x.b===p));if(open)T.matches=T.matches.filter(x=>x!==open);if(!T.withdrawn.includes(p))T.withdrawn.push(p);save();pair();render();}

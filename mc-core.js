@@ -242,8 +242,59 @@ window.MC = (function(){
     document.getElementById('pmodal').classList.add('on');
   }
 
+  // ---- printable tournament summary (opens a styled page → browser "Save as PDF") ----
+  function tourneySummary(ev, year){
+    if(!ev){alert('No tournament data for this event.');return;}
+    const asset=p=>{try{return new URL(p, location.href).href;}catch(e){return p;}};
+    const title='Montclair Tournament';
+    const dateStr=fmtDate(ev.date);
+    const nPlayers=ev.players||(ev.results?ev.results.length:0);
+    const champs=ev.champions||[]; const isCh=id=>champs.includes(id);
+    const results=(ev.results||[]).slice().sort((a,b)=> b.w-a.w || a.l-b.l || pname(a.player).localeCompare(pname(b.player)));
+    const ms=(ev.matches||[]); const hasRounds=ms.some(m=>m.round);
+    const groups={}; ms.forEach(m=>{const r=hasRounds?(m.round||'?'):'all';(groups[r]=groups[r]||[]).push(m);});
+    const rkeys=Object.keys(groups).sort((a,b)=>(a==='all'?0:+a)-(b==='all'?0:+b));
+    const agg=aggregate([ev]);
+    let roundsHtml='';
+    rkeys.forEach(r=>{let rows='';groups[r].forEach(m=>{
+      if(m.bye||!m.b){rows+='<li><b>'+esc(pname(m.a))+'</b> <span class="bye">— bye (free win)</span></li>';}
+      else{const loser=(m.winner===m.a)?m.b:m.a;rows+='<li><b>'+esc(pname(m.winner))+'</b> <span class="beat">def.</span> '+esc(pname(loser))+'</li>';}});
+      roundsHtml+='<div class="round"><h3>'+(r==='all'?'Matches played':'Round '+r)+'</h3><ol>'+rows+'</ol></div>';});
+    if(!roundsHtml)roundsHtml='<p class="mut">No match data recorded.</p>';
+    let stRows='';results.forEach((r,i)=>{const id=r.player;const g=r.w+r.l;const pc=g?Math.round(r.w/g*100)+'%':'—';
+      stRows+='<tr'+(isCh(id)?' class="champ"':'')+'><td class="rk">'+(i+1)+'</td><td>'+(isCh(id)?'🏆 ':'')+esc(pname(id))+'</td><td class="mut">'+esc(clubName(state.players[id]?state.players[id].club:null))+'</td><td class="ctr">'+r.w+'–'+r.l+'</td><td class="ctr">'+pc+'</td></tr>';});
+    const gpOrder=results.map(r=>r.player).sort((a,b)=>((agg[b]?agg[b].pts:0)-(agg[a]?agg[a].pts:0))||pname(a).localeCompare(pname(b)));
+    let gpRows='';gpOrder.forEach(id=>{const a=agg[id]||{w:0,pts:0};const total=a.pts;const bonus=Math.round((total-a.w-1)*100)/100;
+      gpRows+='<tr><td>'+(isCh(id)?'🏆 ':'')+esc(pname(id))+'</td><td class="ctr">'+a.w+'</td><td class="ctr">1</td><td class="ctr">'+(bonus?('+'+trimNum(bonus)):'—')+'</td><td class="ctr pts">'+trimNum(total)+'</td></tr>';});
+    const html='<!doctype html><html><head><meta charset="utf-8"><title>'+esc(title)+' — '+esc(dateStr)+'</title><style>'
+      +'@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font-family:Georgia,"Times New Roman",serif;color:#2b1a0c;margin:0;padding:26px 30px;background:#fff}'
+      +'.head{display:flex;align-items:center;gap:18px;border-bottom:3px solid #e3b25f;padding-bottom:14px}'
+      +'.head img{height:64px;width:auto;object-fit:contain}.head .ttl{flex:1;text-align:center}'
+      +'.head h1{font-size:26px;margin:0;color:#3a1d02;letter-spacing:.5px}.head .sub{color:#8a5a1f;font-size:14px;margin-top:4px}'
+      +'h2{font-size:16px;color:#3a1d02;border-bottom:1px solid #e7dcc6;padding-bottom:4px;margin:22px 0 10px}'
+      +'h3{font-size:13px;color:#8a5a1f;margin:10px 0 3px}.rounds{column-count:2;column-gap:28px}.round{break-inside:avoid;margin-bottom:6px}'
+      +'ol{margin:0 0 0 20px;padding:0}li{margin:2px 0;font-size:13px}.beat{color:#8a5a1f;font-style:italic;font-size:12px}.bye{color:#977c50;font-size:12px}'
+      +'table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid #eadfc9;text-align:left}tr{break-inside:avoid}'
+      +'th{background:#f7f1e4;color:#3a1d02;font-size:11px;text-transform:uppercase;letter-spacing:.4px}'
+      +'.ctr{text-align:center}.rk{text-align:center;color:#977c50;width:36px}.mut{color:#977c50}.pts{font-weight:bold;color:#3a1d02}tr.champ td{background:#fcf3dd}'
+      +'.legend{color:#977c50;font-size:11px;margin-top:6px;font-style:italic}'
+      +'.pbar{position:fixed;top:10px;right:12px}.pbar button{font-family:Arial,sans-serif;font-size:13px;padding:8px 14px;border:1px solid #c9b48a;background:#3a1d02;color:#fff;border-radius:8px;cursor:pointer}@media print{.pbar{display:none}}'
+      +'</style></head><body>'
+      +'<div class="pbar"><button onclick="window.print()">Print / Save as PDF</button></div>'
+      +'<div class="head"><img src="'+asset('assets/cafe.png')+'" alt="Montclair Caf\u00e9"><div class="ttl"><h1>'+esc(title)+'</h1><div class="sub">'+esc(dateStr)+' &middot; '+nPlayers+' players &middot; Rated \u2014 Montclair Grand Prix '+year+'</div></div><img src="'+asset('assets/fm_badge.png')+'" alt="fmgammon"></div>'
+      +'<h2>Matches by round</h2><div class="rounds">'+roundsHtml+'</div>'
+      +'<h2>Final standings</h2><table><thead><tr><th class="rk">#</th><th>Player</th><th>Club</th><th class="ctr">W\u2013L</th><th class="ctr">Win%</th></tr></thead><tbody>'+stRows+'</tbody></table>'
+      +'<h2>Montclair Grand Prix points</h2><table><thead><tr><th>Player</th><th class="ctr">Win pts</th><th class="ctr">Attend</th><th class="ctr">Bonus</th><th class="ctr">Total</th></tr></thead><tbody>'+gpRows+'</tbody></table>'
+      +'<div class="legend">Points = 1 per match win + 1 for attending + 4 for champion + 2 for runner-up (bonuses split on ties).</div>'
+      +'<scr'+'ipt>window.addEventListener("load",function(){setTimeout(function(){window.print();},350);});</scr'+'ipt>'
+      +'</body></html>';
+    const w=window.open('','_blank');
+    if(!w){alert('Pop-up blocked — allow pop-ups for this page, then click Summary again.');return;}
+    w.document.open();w.document.write(html);w.document.close();w.focus();
+  }
+
   return {
-    START_YEAR, RULE, state,
+    START_YEAR, RULE, state, tourneySummary,
     esc, pct, fmtPct, trimNum, slug, hue, initials, fmtDate, medal,
     loadJSON, applyRoster, loadAll, setData, invalidate,
     aggregate, rankPlayers, allEvents, derivePodium, seasonView,

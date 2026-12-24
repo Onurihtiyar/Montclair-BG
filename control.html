@@ -119,7 +119,7 @@ function renderTournaments(){
     evs.forEach(e=>{
       const champs=(e.champions||[]).map(id=>MC.pname(id)).join(', ')||'—';
       const co=(e.champions||[]).length>1;
-      rows+='<tr><td style="white-space:nowrap">'+MC.fmtDate(e.date)+'</td><td>'+(e.players||(e.results?e.results.length:0))+'</td><td>🏆 '+(co?'Co-champions: ':'')+MC.esc(champs)+'</td><td style="text-align:right"><button class="btn sm danger" data-act="del-event" data-y="'+y+'" data-d="'+MC.esc(e.date)+'">Delete</button></td></tr>';
+      rows+='<tr><td style="white-space:nowrap">'+MC.fmtDate(e.date)+'</td><td>'+(e.players||(e.results?e.results.length:0))+'</td><td>🏆 '+(co?'Co-champions: ':'')+MC.esc(champs)+'</td><td style="text-align:right"><button class="btn sm" data-act="summary" data-y="'+y+'" data-d="'+MC.esc(e.date)+'">📄 Summary</button> <button class="btn sm danger" data-act="del-event" data-y="'+y+'" data-d="'+MC.esc(e.date)+'">Delete</button></td></tr>';
     });
     html+='<section class="sec"><div class="sh"><h2>'+y+'</h2><span class="note pill">'+evs.length+'</span><span style="flex:1"></span><button class="btn sm" data-act="export-season" data-y="'+y+'">⬇ Export '+y+'.json</button></div>'
       +'<div class="tablewrap"><table><thead><tr><th>Date</th><th>Players</th><th>Champion</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
@@ -201,6 +201,7 @@ function bindAdmin(scope){
     const act=b.dataset.act,id=b.dataset.id;
     if(act==='export-roster'){exportRoster();}
     else if(act==='export-season'){exportSeason(+b.dataset.y);}
+    else if(act==='summary'){const y=+b.dataset.y,d=b.dataset.d;const ev=(MC.state.seasons[y]?MC.state.seasons[y].events:[]).find(e=>e.date===d);if(ev)MC.tourneySummary(ev,y);else alert('Tournament not found.');}
     else if(act==='del-event'){const y=+b.dataset.y,d=b.dataset.d;
       if(confirm('Delete the '+MC.fmtDate(d)+' tournament from '+y+'?\n\nThis removes it from the live standings right away. The updated '+y+'.json will download — commit it to data/'+y+'.json to make the change permanent.')){
         MC.state.seasons[y].events=MC.state.seasons[y].events.filter(e=>e.date!==d);
