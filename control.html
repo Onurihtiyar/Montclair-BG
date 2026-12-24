@@ -133,12 +133,14 @@ function exportSeason(y){
 
 /* ===== prize calculator (standalone — NOT linked to the engine) ===== */
 function roundUp5(x){return Math.ceil((x-1e-9)/5)*5;}
+function round5(x){return Math.round(x/5)*5;}
 function pmoney(v){return '$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2});}
 function renderPrize(){
   return '<section class="sec"><div class="sh"><h2>Prize Calculator</h2><span class="note pill">test tool</span></div>'
     +'<div class="note" style="margin-bottom:12px">Standalone — not linked to the tournament engine. Enter the numbers to see the payout split. '
-    +'<b>Café</b> = 10% of all money collected (rounded up to $5). <b>Winner</b> 50% / <b>Runner-up</b> 30% / <b>Grand Prix bucket</b> 10% of the registration pool. '
-    +'<b>Side pool</b> pays 90% to its winners (the other 10% is the café\u2019s cut). Player payouts round up to $5; the Grand Prix bucket takes the remainder so the total always equals money collected.</div>'
+    +'<b>Café</b> = 10% of all money collected (the only amount rounded <b>up</b> to $5). <b>Winner</b> 50% / <b>Runner-up</b> 30% / <b>Grand Prix bucket</b> 10% of the registration pool. '
+    +'<b>Side pool</b> pays 90% to its winners (the other 10% is the café\u2019s cut). Winner, runner-up and side-pool payouts round to the <b>nearest</b> $5; the Grand Prix bucket takes the remainder so the total always equals money collected. '
+    +'If <b>no one finishes undefeated</b> (everyone has ≥1 loss), tick the box below: there is no runner-up and the top finishers share the full <b>80%</b> of the registration pool.</div>'
     +'<div class="toolbar" style="flex-wrap:wrap;gap:16px;align-items:flex-end">'
     +'<label style="display:flex;flex-direction:column;gap:4px;font-size:13px">Players (N)<input class="inp" type="number" min="0" step="1" data-prize="N" value="14" style="width:110px"></label>'
     +'<label style="display:flex;flex-direction:column;gap:4px;font-size:13px">Registration fee ($)<input class="inp" type="number" min="0" step="1" data-prize="R" value="40" style="width:110px"></label>'
@@ -150,18 +152,21 @@ function renderPrize(){
     +'<label style="display:flex;flex-direction:column;gap:4px;font-size:13px"># of runners-up<input class="inp" type="number" min="1" step="1" data-prize="nR" value="1" style="width:110px"></label>'
     +'<label style="display:flex;flex-direction:column;gap:4px;font-size:13px"># of side-pool winners<input class="inp" type="number" min="1" step="1" data-prize="nS" value="1" style="width:110px"></label>'
     +'</div>'
+    +'<div class="toolbar" style="margin-top:6px"><label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" data-prize="noUndef" style="width:16px;height:16px"> <b>No undefeated player</b> — everyone has ≥1 loss, so there is no runner-up and the top finishers share the full 80%</label></div>'
     +'<div id="prizeOut" style="margin-top:16px"></div></section>';
 }
 function computePrize(scope){
   const g=k=>{const el=scope.querySelector('[data-prize="'+k+'"]');return el?(parseFloat(el.value)||0):0;};
   const N=g('N'),R=g('R'),Ns=g('Ns'),Rs=g('Rs');
   const nW=Math.max(1,Math.round(g('nW'))),nR=Math.max(1,Math.round(g('nR'))),nS=Math.max(1,Math.round(g('nS')));
+  const cb=scope.querySelector('[data-prize="noUndef"]'); const noUndef=!!(cb&&cb.checked);
   const regPool=N*R, sp=Ns*Rs, total=regPool+sp;
-  const cafe=roundUp5(0.10*total);
-  const winnerExact=0.50*regPool, perW=roundUp5(winnerExact/nW), wTot=perW*nW;
-  const runnerExact=0.30*regPool, perR=roundUp5(runnerExact/nR), rTot=perR*nR;
-  const sideExact=0.90*sp, perS=sp>0?roundUp5(sideExact/nS):0, sTot=perS*nS;
-  const gp=total-cafe-wTot-rTot-sTot;
+  const cafe=roundUp5(0.10*total);                      // café: the only one rounded UP
+  const winPct=noUndef?0.80:0.50;                       // no undefeated player -> winners take the full 80%
+  const winnerExact=winPct*regPool, perW=round5(winnerExact/nW), wTot=perW*nW;
+  const runnerExact=noUndef?0:0.30*regPool, perR=noUndef?0:round5(runnerExact/nR), rTot=noUndef?0:perR*nR;
+  const sideExact=0.90*sp, perS=sp>0?round5(sideExact/nS):0, sTot=perS*nS;
+  const gp=total-cafe-wTot-rTot-sTot;                   // Grand Prix bucket = remainder (balances)
   const gpExact=0.10*regPool;
   const paid=cafe+wTot+rTot+sTot+gp;
   const row=(label,exact,payout,extra)=>'<tr><td>'+label+'</td><td style="text-align:right;color:#8a7b5c">'+pmoney(exact)+'</td><td style="text-align:right;font-weight:700">'+pmoney(payout)+'</td><td style="color:#8a7b5c;font-size:12px">'+(extra||'')+'</td></tr>';
@@ -171,14 +176,14 @@ function computePrize(scope){
   html+=row('Side pool ('+Ns+' × '+pmoney(Rs)+')',sp,sp,'');
   html+='<tr style="border-top:2px solid #e7dcc4"><td><b>Total collected</b></td><td></td><td style="text-align:right"><b>'+pmoney(total)+'</b></td><td></td></tr>';
   html+='<tr><td colspan="4" style="background:#faf6ee;font-weight:700">Payouts</td></tr>';
-  html+=row('🥇 Winner'+(nW>1?' ('+nW+' co-champions)':'')+' — 50% of reg',winnerExact,wTot,nW>1?pmoney(perW)+' each':'');
-  html+=row('🥈 Runner-up'+(nR>1?' ('+nR+')':'')+' — 30% of reg',runnerExact,rTot,nR>1?pmoney(perR)+' each':'');
+  html+=row('🥇 '+(noUndef?('Winners (no undefeated)'+(nW>1?' ('+nW+')':'')+' — 80% of reg'):('Winner'+(nW>1?' ('+nW+' co-champions)':'')+' — 50% of reg')),winnerExact,wTot,nW>1?pmoney(perW)+' each':'');
+  if(!noUndef) html+=row('🥈 Runner-up'+(nR>1?' ('+nR+')':'')+' — 30% of reg',runnerExact,rTot,nR>1?pmoney(perR)+' each':'');
   if(sp>0) html+=row('💰 Side pool'+(nS>1?' ('+nS+' winners)':'')+' — 90% of side pool',sideExact,sTot,nS>1?pmoney(perS)+' each':'');
   html+=row('☕ Café — 10% of total',0.10*total,cafe,'rounds up');
   html+=row('🏆 Grand Prix bucket — 10% of reg',gpExact,gp,'remainder (balances the total)');
   html+='<tr style="border-top:2px solid #e7dcc4"><td><b>Total paid out</b></td><td></td><td style="text-align:right"><b>'+pmoney(paid)+'</b></td><td style="color:#8a7b5c;font-size:12px">'+(Math.abs(paid-total)<0.005?'✓ equals collected':'⚠ ≠ collected')+'</td></tr>';
   html+='</tbody></table></div>';
-  if(gp<0) html+='<div class="banner" style="background:#fdecec;border-color:#f3c9c9;margin-top:12px">⚠ The Grand Prix bucket went negative ('+pmoney(gp)+'). Rounding the player payouts up left nothing in the bucket — lower a fee or a payout count.</div>';
+  if(gp<0) html+='<div class="banner" style="background:#fdecec;border-color:#f3c9c9;margin-top:12px">⚠ The Grand Prix bucket went negative ('+pmoney(gp)+'). The rounded payouts added up to more than the bucket could absorb — adjust a fee or a payout count.</div>';
   const out=scope.querySelector('#prizeOut'); if(out) out.innerHTML=html;
 }
 
