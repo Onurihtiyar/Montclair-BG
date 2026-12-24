@@ -233,6 +233,9 @@ window.MCT = (function(){
       +'<div class="fld"><label>Type</label>'
       +'<label class="radrow"><input type="radio" name="trated" value="1"'+(OPT.ratedDefault!==false?' checked':'')+'> <b>Rated</b> — counts toward the Montclair Grand Prix ('+season()+')</label>'
       +'<label class="radrow"><input type="radio" name="trated" value="0"'+(OPT.ratedDefault===false?' checked':'')+'> <b>Unrated</b> — practice / test, not saved</label></div>'
+      +'<div class="fld"><label>On a 2nd loss</label>'
+      +'<label class="radrow"><input type="radio" name="tdrop" value="0" checked> <b>Keep playing</b> — everyone plays all '+GAMES_PER+' rounds (no elimination)</label>'
+      +'<label class="radrow"><input type="radio" name="tdrop" value="1"> <b>Out</b> — a 2nd loss ends their day (eliminated)</label></div>'
       +'<div class="fld"><label>Event date</label><input class="inp" id="tDate" type="date" value="'+today+'"></div>'
       +'<div class="fld"><label>Entrants <span class="pill" id="tCount">0</span></label>'
       +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"><input class="inp" id="tSearch" placeholder="Search…" style="max-width:220px"><button class="btn sm" data-tact="selall">Select all</button><button class="btn sm" data-tact="selnone">Clear</button></div>'
@@ -326,14 +329,11 @@ window.MCT = (function(){
       if(act==='selall'){s.querySelectorAll('#tEnt .entrow').forEach(r=>{if(r.style.display!=='none')r.querySelector('input').checked=true;});cnt();}
       else if(act==='selnone'){s.querySelectorAll('#tEnt input').forEach(i=>i.checked=false);cnt();}
       else if(act==='addnew'){const nm=(s.querySelector('#tNew').value||'').trim();if(!nm)return;const cl=s.querySelector('#tNewClub').value||null;const pid=uniqueId(MC.slug(nm));MC.state.players[pid]={id:pid,name:nm,club:cl};if(OPT.onRosterChange)OPT.onRosterChange();render();}
-      else if(act==='start'){const ents=[...s.querySelectorAll('#tEnt input:checked')].map(i=>i.dataset.ent);if(ents.length<2){alert('Pick at least 2 players.');return;}const rated=(s.querySelector('input[name=trated]:checked')||{}).value!=='0';const date=s.querySelector('#tDate').value||new Date().toISOString().slice(0,10);T={date:date,rated:rated,gamesPer:GAMES_PER,players:ents,withdrawn:[],matches:[],nextId:1};save();pair();render();}
+      else if(act==='start'){const ents=[...s.querySelectorAll('#tEnt input:checked')].map(i=>i.dataset.ent);if(ents.length<2){alert('Pick at least 2 players.');return;}const rated=(s.querySelector('input[name=trated]:checked')||{}).value!=='0';const dropAt2=(s.querySelector('input[name=tdrop]:checked')||{}).value==='1';const date=s.querySelector('#tDate').value||new Date().toISOString().slice(0,10);T={date:date,rated:rated,dropAt2:dropAt2,gamesPer:GAMES_PER,players:ents,withdrawn:[],matches:[],nextId:1};save();pair();render();}
       else if(act==='pair'){pair();render();}
       else if(act==='win'){const m=T.matches.find(x=>x.id==btn.dataset.m);if(m&&!m.done){m.done=true;m.winner=btn.dataset.w;save();
         const loser=(m.a===m.winner)?m.b:m.a; const st2=stats();
-        if(loser&&!T.withdrawn.includes(loser)&&st2[loser].l>=2&&st2[loser].g<T.gamesPer){
-          if(!confirm(P(loser)+' now has '+st2[loser].l+' losses.\n\nKeep playing?\n\nOK = keep playing   ·   Cancel = withdraw (done for today)')){ T.withdrawn.push(loser); }
-          save();
-        }
+        if(T.dropAt2 && loser && !T.withdrawn.includes(loser) && st2[loser].l>=2 && st2[loser].g<T.gamesPer){ T.withdrawn.push(loser); save(); }  // "Out at 2 losses" set up front — no per-loss prompt
         pair();render();}}
       else if(act==='bye'){const bp=btn.dataset.p;addBye(bp,(stats()[bp].g)+1);save();pair();render();}
       else if(act==='wd'){const p=btn.dataset.p;if(!confirm(P(p)+' withdraws?'))return;const open=T.matches.find(x=>!x.done&&(x.a===p||x.b===p));if(open)T.matches=T.matches.filter(x=>x!==open);if(!T.withdrawn.includes(p))T.withdrawn.push(p);save();pair();render();}
