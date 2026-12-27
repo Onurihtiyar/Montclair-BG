@@ -144,6 +144,10 @@ input.inp:focus,select.inp:focus{outline:2px solid #ecd3a0;border-color:var(--go
 .entrow:last-child{border-bottom:0}
 .entrow:hover{background:#f4ecda}
 .entrow input{width:18px;height:18px;flex:0 0 auto}
+.entpick{display:flex;align-items:center;gap:9px;flex:1;min-width:0;cursor:pointer}
+.entpick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entpol{margin-left:auto;flex:0 0 auto;font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid #cfe3cf;background:#eef7ee;color:#2f6b34;font-weight:700;white-space:nowrap;cursor:pointer}
+.entpol.on{background:#fdecec;color:#b23b3b;border-color:#f0cccc}
 .matches{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:620px){.matches{grid-template-columns:1fr 1fr}}
 .matchcard{background:#fcfaf5;border:1px solid var(--line);border-radius:12px;padding:8px 8px 10px}
