@@ -53,9 +53,15 @@ window.MCT = (function(){
   // Feeder order within a score group = the match that produced this player, so the NEXT round is
   // predictable (Winner of #3 vs Winner of #4). Round 1 falls back to entry order.
   function lastId(p){ let m=null; T.matches.forEach(x=>{if(x.done&&(x.a===p||x.b===p)){if(m===null||x.id>m)m=x.id;}}); return m!==null?m:(-1000000+T.players.indexOf(p)); }
-  // Who takes the bye when a round is odd: fewest previous byes, then lowest score, then lowest feeder
-  // order — so byes rotate and land on the back of the field, Swiss-style.
-  function pickBye(st,cands){ return cands.slice().sort((a,b)=> (st[a].byes-st[b].byes)||(st[a].w-st[b].w)||(lastId(b)-lastId(a)))[0]; }
+  // Season-wide bye balancing (Option B): count byes already handed out in OTHER rated events this season,
+  // so the player with the fewest byes SO FAR THIS SEASON takes the next one — ahead of score.
+  let SEASONBYE={};
+  function refreshSeasonByes(){ SEASONBYE={}; try{ const S=season(); const evs=(MC.state.seasons[S]&&MC.state.seasons[S].events)||[];
+    evs.forEach(e=>{ if(T&&e.date===T.date) return; (e.matches||[]).forEach(m=>{ if(m.bye&&m.a) SEASONBYE[m.a]=(SEASONBYE[m.a]||0)+1; }); }); }catch(e){ SEASONBYE={}; } }
+  const sb=p=>(SEASONBYE[p]||0);
+  // Who takes the bye when a round is odd: fewest byes THIS SEASON (season history + this event), then
+  // lowest score, then lowest feeder order — so byes rotate across the whole season, Swiss-style.
+  function pickBye(st,cands){ return cands.slice().sort((a,b)=> ((sb(a)+st[a].byes)-(sb(b)+st[b].byes))||(st[a].w-st[b].w)||(lastId(b)-lastId(a)))[0]; }
   function addBye(p,R){ T.matches.push({id:T.nextId++,a:p,b:null,winner:p,done:true,bye:true,round:R}); }
   function mkMatch(a,b,R){ T.matches.push({id:T.nextId++,a:a,b:b,winner:null,done:false,round:R}); }
   // The tournament is over when everyone has played the max rounds, OR only one player still has fewer
@@ -102,7 +108,7 @@ window.MCT = (function(){
   }
   // Create whatever matches can now exist: start every certain matchup at once (flow), and when a round's
   // feeders are all in, settle its floats/byes. Never starts a new round once the tournament is decided.
-  function pair(){ let guard=0, changed=true;
+  function pair(){ let guard=0, changed=true; refreshSeasonByes();
     while(changed && guard++<80){ changed=false; let st=stats();
       if(tourneyDone(st)) break;
       if(startReadyPreview(st)){ changed=true; continue; }
@@ -158,9 +164,9 @@ window.MCT = (function(){
     for(let c=0;c<(1<<k);c++){
       const winner={}; cur.forEach((m,idx)=>{ winner[m.id]=((c>>idx)&1)?m.b:m.a; });
       const W={},OPP={},BY={};
-      cohort.forEach(p=>{ W[p]=st[p].w; BY[p]=st[p].byes; OPP[p]=new Set(Object.keys(st[p].opps)); });
+      cohort.forEach(p=>{ W[p]=st[p].w; BY[p]=sb(p)+st[p].byes; OPP[p]=new Set(Object.keys(st[p].opps)); });
       cur.forEach(m=>{ const w=winner[m.id], l=(w===m.a?m.b:m.a);
-        W[w]=st[w].w+1; W[l]=st[l].w; BY[w]=st[w].byes; BY[l]=st[l].byes;
+        W[w]=st[w].w+1; W[l]=st[l].w; BY[w]=sb(w)+st[w].byes; BY[l]=sb(l)+st[l].byes;
         OPP[w]=new Set(Object.keys(st[w].opps)); OPP[w].add(l);
         OPP[l]=new Set(Object.keys(st[l].opps)); OPP[l].add(w); });
       const prs=corePair(poolIds,W,OPP,BY,ORD);
