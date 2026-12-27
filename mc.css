@@ -8,7 +8,7 @@ code{background:#efe3cc;padding:1px 5px;border-radius:4px;font-size:.86em;font-f
 /* ===== header ===== */
 header.top{background:radial-gradient(120% 160% at 15% 0%,#6a3510,#40200a 60%,#2b1602);color:var(--cream);padding:26px 24px;border-bottom:5px solid var(--gold);position:relative}
 .hd{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:20px}
-.hd .badge{width:92px;height:92px;border-radius:50%;border:3px solid var(--cream);box-shadow:0 4px 16px rgba(0,0,0,.45);flex:0 0 auto}
+.hd .badge{width:92px;height:92px;border-radius:50%;border:3px solid var(--cream);box-shadow:0 4px 16px rgba(0,0,0,.45);flex:0 0 auto;background:#f2eded;object-fit:cover}
 .hd .mid{flex:1;min-width:0}
 .hd h1{font-family:'Oswald';font-weight:700;font-size:30px;line-height:1.02}
 .hd .sub{font-family:'Oswald';font-weight:500;color:var(--gold);letter-spacing:.14em;font-size:14px;margin-top:4px}
