@@ -214,7 +214,7 @@ window.MC = (function(){
     let hbody=''; opps.forEach(o=>{const r=h2h[o],pct=r.p?Math.round(r.w/r.p*100):0;
       hbody+='<tr><td class="nm">'+clubLogo(state.players[o]?state.players[o].club:null,'sm')+' '+esc(pname(o))+'</td><td class="num">'+r.p+'</td><td class="num"><span class="w">'+r.w+'</span>–<span class="l">'+r.l+'</span></td><td class="pts">'+pct+'%</td></tr>';});
     const card=document.getElementById('pmcard');
-    card.innerHTML=`<div class="pmhd"><div><div class="pmname">${clubLogo(p.club,'sm')} ${esc(p.name)}</div><div class="pmsub">${sub}</div></div><button class="pmx" aria-label="Close">×</button></div>
+    card.innerHTML=`<div class="pmhd"><div><div class="pmname">${esc(p.name)}</div><div class="pmsub">${sub}</div></div><button class="pmx" aria-label="Close">×</button></div>
       <div class="pmtabs"><button class="pmtab on" data-pane="events">Tournaments</button><button class="pmtab" data-pane="h2h">Head-to-head</button></div>
       <div class="pmpane on" data-pane="events"><table class="pmtbl"><thead><tr><th>Event</th><th>Finish</th><th class="num">W–L</th><th class="pts">Pts</th></tr></thead><tbody>${body||'<tr><td colspan="4" style="color:#977c50;padding:14px 20px">No events recorded.</td></tr>'}</tbody></table></div>
       <div class="pmpane" data-pane="h2h"><table class="pmtbl"><thead><tr><th>Opponent</th><th class="num">Played</th><th class="num">W–L</th><th class="pts">Win%</th></tr></thead><tbody>${hbody||'<tr><td colspan="4" style="color:#977c50;padding:14px 20px">No head-to-head games recorded yet.</td></tr>'}</tbody></table><div class="pmnote">Head-to-head is recorded from 2027 onwards.</div></div>`;
